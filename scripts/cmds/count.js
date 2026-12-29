@@ -51,7 +51,6 @@ module.exports = {
 			yourResult: "Tu es classé n° %1 et tu as envoyé %2 message(s) dans ce groupe.",
 			invalidPage: "Numéro de page invalide."
 		}
-		}
 	},
 
 	onStart: async function ({ args, threadsData, message, event, api, commandName, getLang }) {
