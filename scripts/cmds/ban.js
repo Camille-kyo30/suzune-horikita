@@ -55,7 +55,7 @@ module.exports = {
 			needAdminToKick: "⚠️ | %1 (%2) est banni, mais le bot n’a pas les droits d’administrateur. Accorde-lui ces droits pour permettre son retrait automatique.",
 			bannedKick: "⚠️ | %1 était déjà banni !\\nIdentifiant : %2\\nMotif : %3\\nDate : %4\\n\\nLe bot a automatiquement retiré ce membre"
 		}
-	}
+	},
 
 	onStart: async function ({ message, event, args, threadsData, getLang, usersData, api }) {
 		const { members, adminIDs } = await threadsData.get(event.threadID);
