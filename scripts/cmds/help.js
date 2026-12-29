@@ -3,6 +3,13 @@ const path = require("path");
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
+function dossier(name, quote) {
+	return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // 𝐃𝐎𝐒𝐒𝐈𝐄𝐑 ]───┐\\n` +
+		`│ 👤 Agent : ${name}\\n` +
+		`│ 📝 Note  : « ${quote} »\\n` +
+		`└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
+}
+
 module.exports = {
 	config: {
 		name: "help",
@@ -93,7 +100,7 @@ module.exports = {
 			const cmdName = args[0].toLowerCase();
 			let command = commands.get(cmdName) || commands.get(aliases.get(cmdName));
 			if (!command)
-				return message.reply(getLang("commandNotFound", args[0]));
+				return message.reply(dossier("HELP", getLang("commandNotFound", args[0])));
 
 			const cfg = command.config;
 			const langPath = path.join(__dirname, "../../languages/cmds", `${global.GoatBot.config.language || "en"}.js`);
@@ -108,14 +115,14 @@ module.exports = {
 				"2 (Administrateurs du bot)";
 
 			return message.reply(
-				getLang("commandInfo",
+				dossier("HELP", getLang("commandInfo",
 					cfg.name,
 					translatedCommand.description || cfg.description?.fr || cfg.description?.en || cfg.description || "Aucune description",
 					roleText,
 					cfg.version || "1.0",
 					cfg.author || "Unknown",
-					usage || "No usage guide"
-				)
+					usage || "Aucun guide d’utilisation"
+				))
 			);
 		}
 
@@ -132,7 +139,7 @@ module.exports = {
 		const numberOfOnePage = 10;
 		const totalPage = Math.ceil(arrayInfo.length / numberOfOnePage);
 		if (page < 1 || page > totalPage)
-			return message.reply(getLang("pageNotFound", page));
+			return message.reply(dossier("HELP", getLang("pageNotFound", page)));
 
 		const start = (page - 1) * numberOfOnePage;
 		const end = start + numberOfOnePage;
@@ -143,6 +150,6 @@ module.exports = {
 			textList += `│ ▪ ${start + index + 1} ➩ ${cmd}\n`;
 		});
 
-		return message.reply(getLang("helpList", page, totalPage, textList));
+		return message.reply(dossier("HELP", getLang("helpList", page, totalPage, textList)));
 	}
 };
