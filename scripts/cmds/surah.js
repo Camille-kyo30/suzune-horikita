@@ -8,8 +8,8 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 5,
     role: 0,
-    shortDescription: "Get Surah info + audio",
-    longDescription: "Fetch Surah information with translation and recitation",
+    shortDescription: { en: "Get Surah info + audio", fr: "Obtenir les informations et l’audio d’une sourate" },
+    longDescription: { en: "Fetch Surah information with translation and recitation", fr: "Afficher les informations d’une sourate, sa traduction et sa récitation" },
     category: "religion",
     guide: {
       en: "{pn} <surah_number>\nExample: {pn} 103"
@@ -21,7 +21,7 @@ module.exports = {
       const surahNumber = args[0];
 
       if (!surahNumber || isNaN(surahNumber) || surahNumber < 1 || surahNumber > 114) {
-        return message.reply("📖 | Please provide a valid surah number (1-114).\nExample: .quran 103");
+        return message.reply("📖 | Indique un numéro de sourate valide (1 à 114).\nExample: .quran 103");
       }
 
       // ✅ Your Custom API
@@ -29,7 +29,7 @@ module.exports = {
       const res = await axios.get(apiURL);
 
       if (!res.data.status) {
-        return message.reply("⚠️ | Failed to fetch Surah data.");
+        return message.reply("⚠️ | Impossible de récupérer les informations de la sourate.");
       }
 
       const data = res.data.data;
