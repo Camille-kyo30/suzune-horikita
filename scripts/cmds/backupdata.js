@@ -14,7 +14,7 @@ module.exports = {
 		category: "owner",
 		guide: {
 			en: "{pn}",
-      fr: "{pn}"
+      fr: "{pn} : créer une sauvegarde des données du bot."
 		}
 	},
 
