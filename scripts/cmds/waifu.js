@@ -8,10 +8,10 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 5,
     role: 0,
-    shortDescription: "get random waifu",
-    longDescription: "",
+    shortDescription: { en: "Get a random anime character image", fr: "Afficher une image aléatoire de personnage d’anime" },
+    longDescription: { en: "Get a random anime character image.", fr: "Obtenir une image aléatoire de personnage d’anime." },
     category: "anime",
-    guide: "{pn} {{<name>}}"
+    guide: { en: "{pn}", fr: "{pn}" }
   },
 
   onStart: async function ({ message, args }) {
