@@ -7,7 +7,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Thêm tên gọi khác cho 1 lệnh bất kỳ trong nhóm của bạn",
-			en: "Add an alias for any command in your group"
+			en: "Add an alias for any command in your group",
+			fr: "Ajouter ou retirer un alias à une commande du groupe"
 		},
 		category: "config",
 		guide: {
@@ -68,6 +69,9 @@ module.exports = {
 			noAliasInSystem: "⚠️ There are no aliases in the system",
 			notExistAliasInGroup: "⚠️ Your group has not set any other aliases for commands",
 			aliasListInGroup: "📜 List of other aliases for commands in your group chat:\n%1"
+		},
+		fr: {
+			commandNotExist: "❌ La commande « %1 » n’existe pas.", aliasExist: "❌ L’alias « %1 » est déjà utilisé par la commande « %2 » dans le système.", addAliasSuccess: "✅ L’alias « %1 » a été ajouté à la commande « %2 » dans le système.", noPermissionAdd: "❌ Tu n’as pas l’autorisation d’ajouter l’alias « %1 » à la commande « %2 » dans le système.", aliasIsCommand: "❌ L’alias « %1 » correspond déjà à une autre commande.", aliasExistInGroup: "❌ L’alias « %1 » est déjà utilisé par la commande « %2 » dans ce groupe.", addAliasToGroupSuccess: "✅ L’alias « %1 » a été ajouté à la commande « %2 » dans ce groupe.", aliasNotExist: "❌ L’alias « %1 » n’existe pas pour la commande « %2 ».", removeAliasSuccess: "✅ L’alias « %1 » a été retiré de la commande « %2 » dans le système.", noPermissionDelete: "❌ Tu n’as pas l’autorisation de retirer l’alias « %1 » de la commande « %2 » dans le système.", noAliasInGroup: "❌ La commande « %1 » n’a aucun autre alias dans ce groupe.", removeAliasInGroupSuccess: "✅ L’alias « %1 » a été retiré de la commande « %2 » dans ce groupe.", aliasList: "📜 Liste des autres alias du système :\\n%1", noAliasInSystem: "⚠️ Aucun alias n’est défini dans le système.", notExistAliasInGroup: "⚠️ Aucun alias supplémentaire n’a été défini dans ce groupe.", aliasListInGroup: "📜 Liste des autres alias du groupe :\\n%1"
 		}
 	},
 
