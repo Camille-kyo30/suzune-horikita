@@ -47,7 +47,7 @@ module.exports = {
         api.sendMessage('Le redémarrage automatique est désactivé.', event.threadID);
       }
     } else {
-      api.sendMessage('Utilise `{p}autorestart on` pour démarrer et `{p}autorestart off` pour arrêter.', event.threadID);
+      api.sendMessage('Utilise {p}autorestart on pour activer le redémarrage automatique ou {p}autorestart off pour le désactiver.', event.threadID);
     }
   },
 };
