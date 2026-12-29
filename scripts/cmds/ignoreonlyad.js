@@ -19,7 +19,8 @@ module.exports = {
 			vi: "   {pn} add <commandName>: Thêm lệnh vào danh sách bỏ qua"
 				+ "\n   {pn} del <commandName>: Xóa lệnh khỏi danh sách bỏ qua"
 				+ "\n   {pn} list: Xem danh sách lệnh bỏ qua",
-			en: "   {pn} add <commandName>: Add command to ignore list"
+			en: "   {pn} add <commandName>: Add command to ignore list",
+			fr: "   {pn} add <commande> : autoriser une commande malgré le mode administrateur"
 				+ "\n   {pn} del <commandName>: Remove command from ignore list"
 				+ "\n   {pn} list: View ignore list"
 		}
