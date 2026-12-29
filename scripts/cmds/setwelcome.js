@@ -48,6 +48,7 @@ module.exports = {
 				attachment: {
 					[`${__dirname}/assets/guide/setwelcome/setwelcome_en_1.png`]: "https://i.ibb.co/vsCz0ks/setwelcome-en-1.png"
 				},
+			},
 			fr: {
 				body: "   {pn} text [<texte> | reset] : modifier le texte de bienvenue ou rétablir le texte par défaut. Variables disponibles : {userName} (nom), {userNameTag} (mention), {boxName} (nom du groupe), {multiple} (forme plurielle), {session} (moment de la journée).\\nExemple : {pn} text Bonjour {userName}, bienvenue dans {boxName} !\\nRéponds à un message avec {pn} file pour ajouter une image, une vidéo ou une piste audio.\\n{pn} file reset : supprimer les pièces jointes."
 			}
