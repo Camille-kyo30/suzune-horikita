@@ -60,7 +60,7 @@ module.exports = {
       console.log(`Sent cat image with message ID ${messageID}`);
     } catch (error) {
       console.error(`Failed to send cat image: ${error.message}`);
-      api.sendMessage('Sorry, something went wrong while trying to send a cat image. Please try again later.', event.threadID);
+      api.sendMessage('Désolé, une erreur est survenue lors de l’envoi de l’image du chat. Réessaie plus tard.', event.threadID);
     }
   }
 };

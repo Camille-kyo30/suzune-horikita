@@ -10,10 +10,14 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Load lại config của bot",
-			en: "Reload config of bot"
+			en: "Reload config of bot",
+			fr: "Recharger la configuration du bot"
 		},
 		category: "owner",
-		guide: "{pn}"
+		guide: {
+			en: "{pn}",
+			fr: "{pn}"
+		}
 	},
 
 	langs: {
@@ -22,6 +26,9 @@ module.exports = {
 		},
 		en: {
 			success: "Config has been reloaded successfully"
+		},
+		fr: {
+			success: "La configuration du bot a été rechargée avec succès."
 		}
 	},
 
