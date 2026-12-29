@@ -36,7 +36,7 @@ for (const [commandName, localized] of Object.entries(fr)) {
     if (original.text && original.text[key] && placeholders(value) !== placeholders(original.text[key])) {
       throw new Error("Paramètres % manquants ou modifiés : " + commandName + "." + key);
     }
-    translated++;
+    if (original.text && original.text[key] !== value) translated++;
   }
 }
 
