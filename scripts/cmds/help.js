@@ -48,6 +48,12 @@ module.exports = {
 				"━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━"
 		},
 
+		fr: {
+			pageNotFound: "⚠️ La page %1 n’existe pas.",
+			commandNotFound: "⚠️ La commande « %1 » est introuvable.",
+			helpList: "╔═════•| ♟️ |•═════╗\\n SUZUNE HORIKITA\\n╚═════•| ♟️ |•═════╝\\n\\n📚 PAGE %1/%2\\n\\n%3\\n━━━━━━━━━━━━━━━━",
+			commandInfo: "╔═════•| 📘 |•═════╗\\n DÉTAILS DE LA COMMANDE\\n╚═════•| 📘 |•═════╝\\n\\n🔹 Nom : %1\\n🔹 Description : %2\\n🔹 Autorisation : %3\\n🔹 Version : %4\\n🔹 Auteur : %5\\n\\n💡 Utilisation :\\n%6\\n\\n━━━━━━━━━━━━━━━━"
+		},
 		vi: {
 			pageNotFound: "⚠️ Trang %1 không tồn tại.",
 			commandNotFound: "⚠️ Lệnh \"%1\" không tồn tại.",
@@ -88,18 +94,18 @@ module.exports = {
 				return message.reply(getLang("commandNotFound", args[0]));
 
 			const cfg = command.config;
-			const usage = (cfg.guide?.en || cfg.guide || "")
+			const usage = (cfg.guide?.fr || cfg.guide?.en || cfg.guide || "")
 				.replace(/\{pn\}/g, prefix + cfg.name);
 
 			const roleText =
-				cfg.role == 0 ? "0 (All users)" :
-				cfg.role == 1 ? "1 (Group admin)" :
-				"2 (Bot admin)";
+				cfg.role == 0 ? "0 (Tous les membres)" :
+				cfg.role == 1 ? "1 (Administrateurs du groupe)" :
+				"2 (Administrateurs du bot)";
 
 			return message.reply(
 				getLang("commandInfo",
 					cfg.name,
-					cfg.description?.en || cfg.description || "No description",
+					cfg.description?.fr || cfg.description?.en || cfg.description || "Aucune description",
 					roleText,
 					cfg.version || "1.0",
 					cfg.author || "Unknown",
