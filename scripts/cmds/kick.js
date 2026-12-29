@@ -7,11 +7,13 @@ module.exports = {
 		role: 1,
 		description: {
 			en: "Kick members out of the group chat",
+			fr: "Exclure les membres mentionnés ou l’auteur du message auquel tu réponds"
 			fr: "Exclure des membres de la conversation de groupe"
 		},
 		category: "box chat",
 		guide: {
 			en: "{pn} @tags — use to kick tagged members",
+			fr: "{pn} @mentions : exclure les membres mentionnés\n{pn} (en réponse à un message) : exclure son auteur"
 			fr: "{pn} @mentions — exclure les membres mentionnés"
 		}
 	},
