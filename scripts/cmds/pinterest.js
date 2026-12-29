@@ -10,7 +10,7 @@ module.exports = {
     longDescription: { en: "Search images on Pinterest", fr: "Rechercher des images sur Pinterest" },
     category: "downloader",
     guide: {
-      en: "{p}pin <search query> -<number of images>"
+      en: "{p}pin <search query> -<number of images>", fr: "{p}pin <recherche> -<nombre d’images> : rechercher des images sur Pinterest"
     }
   },
 onStart: async function ({ api, event, args }) {
@@ -50,7 +50,7 @@ for(let i = 0; i < number; i++){
   imgabc.push(o)
 }
           var msg = ({
-      body: `► 𝗣𝗜𝗡𝗧𝗘𝗥𝗘𝗦𝗧\n\n${name} - ${number}`,
+      body: `► 𝗥𝗘𝗦𝗨𝗟𝗧𝗔𝗧𝗦 𝗣𝗜𝗡𝗧𝗘𝗥𝗘𝗦𝗧\n\n${name} - ${number}`,
       attachment: imgabc
      })
     return api.sendMessage(msg, event.threadID, event.messageID)
