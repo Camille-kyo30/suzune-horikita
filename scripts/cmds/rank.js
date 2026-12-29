@@ -36,12 +36,14 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Xem level của bạn hoặc người được tag. Có thể tag nhiều người",
-			en: "View your level or the level of the tagged person. You can tag many people"
+			en: "View your level or the level of the tagged person. You can tag many people",
+			fr: "Afficher ton niveau ou celui des membres mentionnés."
 		},
 		category: "rank",
 		guide: {
 			vi: "   {pn} [để trống | @tags]",
-			en: "   {pn} [empty | @tags]"
+			en: "   {pn} [empty | @tags]",
+			fr: "   {pn} : afficher ton niveau.\n   {pn} @mentions : afficher le niveau des membres mentionnés."
 		},
 		envConfig: {
 			deltaNext: 5
