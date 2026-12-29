@@ -11,12 +11,12 @@ module.exports = {
 		role: 1,
 		description: {
 			vi: "lọc thành viên nhóm theo số tin nhắn hoặc bị khóa acc",
-			en: "filter group members by number of messages or locked account"
+			en: "filter group members by number of messages or locked account", fr: "Filtrer les membres du groupe selon leur nombre de messages ou leur compte inaccessible"
 		},
 		category: "box chat",
 		guide: {
 			vi: "   {pn} [<số tin nhắn> | die]",
-			en: "   {pn} [<number of messages> | die]"
+			en: "   {pn} [<number of messages> | die]", fr: "   {pn} <nombre> : retirer les membres ayant envoyé moins de messages que le nombre indiqué\n   {pn} die : retirer les comptes inaccessibles"
 		}
 	},
 
@@ -38,6 +38,16 @@ module.exports = {
 			kickError: "❌ | An error occurred and could not kick %1 members:\n%2",
 			noBlock: "✅ | There are no members who are locked acc",
 			noMsg: "✅ | There are no members with less than %1 messages"
+		},
+		fr: {
+			needAdmin: "⚠️ | Le bot doit être administrateur du groupe pour utiliser cette commande.",
+			confirm: "⚠️ | Veux-tu vraiment retirer les membres ayant envoyé moins de %1 message(s) ? Réagis à ce message pour confirmer.",
+			kickByBlock: "✅ | %1 compte(s) inaccessible(s) ont été retiré(s) du groupe.",
+			kickByMsg: "✅ | %1 membre(s) ayant envoyé moins de %2 message(s) ont été retiré(s).",
+			kickError: "❌ | Impossible de retirer %1 membre(s) en raison d’erreurs :\\n%2",
+			noBlock: "✅ | Aucun compte inaccessible n’a été trouvé.",
+			noMsg: "✅ | Aucun membre n’a envoyé moins de %1 message(s)."
+		}
 		}
 	},
 
