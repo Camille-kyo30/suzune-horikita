@@ -8,7 +8,7 @@ module.exports = {
 		author: "Aminul Sardar",
 		countDown: 5,
 		role: 0,
-		description: "Change bot's command prefix in your chat or globally (admin only)",
+		description: { en: "Change bot's command prefix in your chat or globally (admin only)", fr: "Modifier le préfixe du bot dans ce groupe ou globalement (administrateurs uniquement)" },
 		category: "config",
 		guide: {
 			vi: `
