@@ -37,12 +37,14 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "xem dự báo thời tiết hiện tại và 5 ngày sau",
-			en: "view the current and next 5 days weather forecast"
+			en: "view the current and next 5 days weather forecast",
+            fr: "Afficher la météo actuelle et les prévisions des prochains jours"
 		},
 		category: "other",
 		guide: {
 			vi: "{pn} <địa điểm>",
-			en: "{pn} <location>"
+			en: "{pn} <location>",
+            fr: "{pn} <lieu>"
 		},
 		envGlobal: {
 			weatherApiKey: "d7e795ae6a0d44aaa8abb1a0a7ac19e4"
@@ -61,7 +63,13 @@ module.exports = {
 			notFound: "Location not found: %1",
 			error: "An error has occurred: %1",
 			today: "Today's weather: %1\n%2\n🌡 Low - high temperature %3°C - %4°C\n🌡 Feels like %5°C - %6°C\n🌅 Sunrise %7\n🌄 Sunset %8\n🌃 Moonrise %9\n🏙️ Moonset %10\n🌞 Day: %11\n🌙 Night: %12"
-		}
+		},
+        fr: {
+            syntaxError: "Veuillez saisir un lieu.",
+            notFound: "Lieu introuvable : %1",
+            error: "Une erreur est survenue : %1",
+            today: "Météo du jour à %1 : %2\n🌡 Température minimale et maximale : %3 °C à %4 °C\n🌡 Température ressentie : %5 °C à %6 °C\n🌅 Lever du soleil : %7\n🌄 Coucher du soleil : %8\n🌃 Lever de la lune : %9\n🏙️ Coucher de la lune : %10\n🌞 Journée : %11\n🌙 Nuit : %12"
+        }
 	},
 
 	onStart: async function ({ args, message, envGlobal, getLang }) {
