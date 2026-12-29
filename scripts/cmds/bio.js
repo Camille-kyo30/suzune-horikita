@@ -8,18 +8,21 @@ module.exports = {
     shortDescription: {
       vi: " ",
       en: "change bot bio ",
+      fr: "Modifier la biographie du bot",
     },
     longDescription: {
       vi: " ",
       en: "change bot bio ",
+      fr: "Modifier la biographie du bot",
     },
     category: "owner",
     guide: {
       en: "{pn} (text)",
+      fr: "{pn} <texte>",
     },
   },
   onStart: async function ({ args, message, api }) {
     api.changeBio(args.join(" "));
-    message.reply("change bot bio to:" + args.join(" "));
+    message.reply("Biographie du bot mise à jour : " + args.join(" "));
   },
 };
