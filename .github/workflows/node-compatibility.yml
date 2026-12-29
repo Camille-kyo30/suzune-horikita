@@ -1,0 +1,39 @@
+name: Node.js compatibility
+
+on:
+  push:
+    branches:
+      - suzune-francais
+  pull_request:
+    branches:
+      - suzune-francais
+  workflow_dispatch:
+
+jobs:
+  compatibility:
+    name: Check Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 22]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find . -type f -name '*.js' \
+            -not -path './node_modules/*' \
+            -not -path './.git/*')
+
+      - name: Run localization tests
+        run: node scripts/test-localization.js
