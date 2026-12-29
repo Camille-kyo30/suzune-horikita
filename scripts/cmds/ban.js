@@ -14,7 +14,8 @@ module.exports = {
 		},
 		category: "box chat",
 		guide: {
-			en: "   {pn} [@tag|uid|fb link|reply] [<reason>|leave blank]: Ban a user\n   {pn} check: Check and remove banned users\n   {pn} unban [@tag|uid|fb link|reply]: Unban a user\n   {pn} list: View the list of banned users"
+			en: "   {pn} [@tag|uid|lien Facebook|réponse] [<motif>] : bannir un membre\n   {pn} check : vérifier et retirer les membres bannis\n   {pn} unban [@tag|uid|lien Facebook|réponse] : débannir un membre\n   {pn} list : afficher la liste des membres bannis",
+            fr: "   {pn} [@mention|identifiant|lien Facebook|réponse] [<motif>] : bannir un membre\n   {pn} check : vérifier et retirer les membres bannis\n   {pn} unban [@mention|identifiant|lien Facebook|réponse] : débannir un membre\n   {pn} list : afficher les membres bannis"
 		}
 	},
 
