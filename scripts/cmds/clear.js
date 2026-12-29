@@ -7,14 +7,17 @@ module.exports = {
     cooldowns: 5,
     role: 0,
     shortDescription: {
-      en: ""
+      en: "",
+      fr: "Supprimer les messages envoyés par le bot"
     },
     longDescription: {
-      en: "Unsend messages sent by bot"
+      en: "Unsend messages sent by bot",
+      fr: "Annuler l’envoi des messages envoyés par le bot"
     },
     category: "boxchat",
     guide: {
-      en: "{p}{n} [number]"
+      en: "{p}{n} [number]",
+      fr: "{p}{n} [nombre]"
     }
   },
   onStart: async function ({ api, event, args }) {
