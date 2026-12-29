@@ -32,22 +32,22 @@ module.exports = {
 
     if (command === 'on') {
       if (isAutoRestartEnabled) {
-        api.sendMessage('Auto restart is already enabled.', event.threadID);
+        api.sendMessage('Le redémarrage automatique est déjà activé.', event.threadID);
       } else {
         isAutoRestartEnabled = true;
-        api.sendMessage('Auto restart is now enabled. Bot will restart every 10 minutes.', event.threadID);
+        api.sendMessage('Le redémarrage automatique est activé. Le bot redémarrera toutes les 10 minutes.', event.threadID);
         startAutoRestart(api, event.threadID);
       }
     } else if (command === 'off') {
       if (!isAutoRestartEnabled) {
-        api.sendMessage('Auto restart is already disabled.', event.threadID);
+        api.sendMessage('Le redémarrage automatique est déjà désactivé.', event.threadID);
       } else {
         isAutoRestartEnabled = false;
         clearInterval(restartIntervalId);
-        api.sendMessage('Auto restart is now disabled.', event.threadID);
+        api.sendMessage('Le redémarrage automatique est désactivé.', event.threadID);
       }
     } else {
-      api.sendMessage('Please type `{p}autorestart on` to start, and `{p}autorestart off` to stop.', event.threadID);
+      api.sendMessage('Utilise `{p}autorestart on` pour démarrer et `{p}autorestart off` pour arrêter.', event.threadID);
     }
   },
 };
@@ -59,7 +59,7 @@ function startAutoRestart(api, threadID) {
 }
 
 function restartBot(api, threadID) {
-  const restartMessage = '🔄 | Restarting bot...';
+  const restartMessage = '🔄 | Redémarrage du bot en cours…';
   api.sendMessage(restartMessage, threadID);
 
   // Assuming your bot is running through PM2, replace 'YourBotName' with your actual bot name.
@@ -71,7 +71,7 @@ function restartBot(api, threadID) {
   exec(restartCommand, (error, stdout, stderr) => {
     if (error) {
       console.error(`Erreur lors du redémarrage du bot : ${error}`);
-      api.sendMessage(`Error restarting bot: ${error}`, threadID);
+      api.sendMessage(`Erreur lors du redémarrage du bot : ${error}`, threadID);
     }
   });
 }
