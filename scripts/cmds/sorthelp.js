@@ -7,7 +7,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Sắp xếp danh sách help",
-			en: "Sort help list"
+			en: "Sort help list",
+			fr: "Trier la liste des commandes d’aide"
 		},
 		category: "image",
 		guide: {
