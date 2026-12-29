@@ -7,11 +7,12 @@ aliases: ["pfp"],
 		author: "Aminul Sardar",
 		countDown: 5,
 		role: 0,
-		shortDescription: "PROFILE image",
-		longDescription: "PROFILE image",
+		shortDescription: { en: "Profile picture", fr: "Afficher une photo de profil" },
+		longDescription: { en: "Profile image", fr: "Afficher la photo de profil d’un membre" },
 		category: "image",
 		guide: {
-			en: "   {pn} @tag"
+			en: "   {pn} @tag",
+			fr: "   {pn} @mention"
 		}
 	},
 
@@ -21,6 +22,9 @@ aliases: ["pfp"],
 		},
 		en: {
 			noTag: "You must tag the person you want to get profile picture of"
+		},
+		fr: {
+			noTag: "Mentionne un membre pour afficher sa photo de profil"
 		}
 	},
 

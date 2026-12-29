@@ -11,11 +11,13 @@ module.exports = {
 		role: 2,
 		description: {
 			en: "Check for and install updates for the chatbot.",
+			fr: "Rechercher et installer les mises à jour du bot.",
 			vi: "Kiểm tra và cài đặt phiên bản mới nhất của chatbot trên GitHub."
 		},
 		category: "owner",
 		guide: {
 			en: "   {pn}",
+			fr: "   {pn}",
 			vi: "   {pn}"
 		}
 	},

@@ -7,13 +7,16 @@ module.exports = {
     role: 0,
     shortDescription: {
       en: "stats",
+      fr: "Afficher les statistiques du bot",
     },
     longDescription: {
       en: "shows stats of bot.",
+      fr: "Afficher les statistiques générales du bot.",
     },
     category: "system",
     guide: {
       en: "Use {p}stats to see stats of bot.",
+      fr: "Utilise {p}stats pour consulter les statistiques du bot.",
     },
   },
 

@@ -7,10 +7,12 @@ module.exports = {
     cooldowns: 5,
     role: 2,
     shortDescription: {
-      en: "List all group chats the bot is in."
+      en: "List all group chats the bot is in.",
+      fr: "Afficher toutes les conversations de groupe auxquelles le bot appartient."
     },
     longDescription: {
-      en: "Use this command to list all group chats the bot is currently in."
+      en: "Use this command to list all group chats the bot is currently in.",
+      fr: "Utilise cette commande pour afficher les groupes auxquels le bot est actuellement connecté."
     },
     category: "owner",
     guide: {

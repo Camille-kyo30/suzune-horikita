@@ -11,7 +11,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Dịch văn bản sang ngôn ngữ mong muốn",
-			en: "Translate text to the desired language"
+			en: "Translate text to the desired language",
+			fr: "Traduire un texte dans la langue souhaitée"
 		},
 		category: "utility",
 		guide: {

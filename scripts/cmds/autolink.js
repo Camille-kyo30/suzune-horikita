@@ -10,7 +10,7 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 5,
     role: 0,
-    shortDescription: "Auto download video from any link",
+    shortDescription: { en: "Auto download video from any link", fr: "Détecter et télécharger automatiquement les vidéos depuis un lien" },
     category: "media"
   },
 

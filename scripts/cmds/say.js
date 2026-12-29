@@ -7,10 +7,11 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 5,
     role: 0,
-    longDescription: "voice",
+    longDescription: { en: "Convert text to speech", fr: "Convertir un texte en parole" },
     category: "ai",
     guide: {
-      en: "{pn} text or reply to text"
+      en: "{pn} text or reply to text",
+      fr: "{pn} <texte> ou répondre à un message"
     }
   },
 
@@ -18,12 +19,12 @@ module.exports = {
     try {
       const text = event.type === 'message_reply' ? event.messageReply.body : args.join(' ');
       if (!text) {
-        return message.reply('please type text or reply to text');
+        return message.reply('Saisis un texte ou réponds à un message.');
       }
       const link = `https://sandipapi.onrender.com/say?text=${encodeURIComponent(text)}`;
 
       message.reply({
-        body: 'here is your tts',
+        body: 'Voici la version audio de ton texte.',
         attachment: await global.utils.getStreamFromURL(link)
       });
     } catch (error) {

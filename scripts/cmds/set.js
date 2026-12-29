@@ -6,14 +6,17 @@ module.exports = {
     author: "Aminul Sardar",
     role: 2,
     shortDescription: {
-      en: "Set coins and experience points for a user"
+      en: "Set coins and experience points for a user",
+      fr: "Définir les pièces et les points d’expérience d’un membre"
     },
     longDescription: {
-      en: "Set coins and experience points for a user as desired"
+      en: "Set coins and experience points for a user as desired",
+      fr: "Modifier le solde de pièces et les points d’expérience d’un membre"
     },
     category: "economy",
     guide: {
-      en: "{pn}set [money|exp] [amount]"
+      en: "{pn}set [money|exp] [amount]",
+      fr: "{pn}set [money|exp] [montant]"
     }
   },
 

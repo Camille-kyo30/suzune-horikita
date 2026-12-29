@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Nhận quà hàng ngày",
-			en: "Receive daily gift"
+			en: "Receive daily gift",
+			fr: "Récupérer la récompense quotidienne"
 		},
 		category: "game",
 		guide: {

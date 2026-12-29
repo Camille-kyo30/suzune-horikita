@@ -9,13 +9,16 @@ module.exports = {
     role: 0,
     category: 'utility',
     shortDescription: {
-      en: 'Sends a random cat image with a fact.'
+      en: 'Sends a random cat image with a fact.',
+      fr: 'Envoie une image de chat aléatoire accompagnée d’une anecdote.'
     },
     longDescription: {
-      en: 'Sends a random cat image fetched from the CatAPI along with an interesting cat fact.'
+      en: 'Sends a random cat image fetched from the CatAPI along with an interesting cat fact.',
+      fr: 'Envoie une image de chat provenant de CatAPI avec une anecdote intéressante.'
     },
     guide: {
-      en: '{pn}'
+      en: '{pn}',
+      fr: '{pn}'
     }
   },
   onStart: async function ({ api, event }) {

@@ -10,7 +10,8 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Đồng bộ dữ liệu từ json sang mongodb",
-			en: "Synchronize data from json to mongodb"
+			en: "Synchronize data from json to mongodb",
+			fr: "Synchroniser les données JSON vers MongoDB"
 		},
 		category: "owner",
 		guide: {

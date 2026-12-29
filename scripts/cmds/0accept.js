@@ -8,8 +8,8 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 8,
     role: 2,
-    shortDescription: "accept users",
-    longDescription: "accept users",
+    shortDescription: { en: "Accept or reject friend requests", fr: "Accepter ou refuser les demandes d’ajout" },
+    longDescription: { en: "Manage pending friend requests", fr: "Gérer les demandes d’ajout en attente" },
     category: "Utility",
   },
 

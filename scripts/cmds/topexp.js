@@ -6,14 +6,17 @@ module.exports = {
     author: "Aminul Sardar",
     role: 0,
     shortDescription: {
-      en: "Top 10 Exp users"
+      en: "Top 10 Exp users",
+      fr: "Top 10 des membres avec le plus de points d’expérience"
     },
     longDescription: {
-      en: ""
+      en: "",
+      fr: "Afficher le classement des points d’expérience"
     },
     category: "group",
     guide: {
-      en: "{pn}"
+      en: "{pn}",
+      fr: "{pn}"
     }
   },
   onStart: async function ({ api, args, message, event, usersData }) {
@@ -23,7 +26,7 @@ module.exports = {
     const usersWithExp = allUsers.filter(user => user.exp > 0);
 
     if (usersWithExp.length < 10) {
-      message.reply("There are not enough users with experience points to display a top 10.");
+      message.reply("Il n’y a pas assez de membres avec des points d’expérience pour afficher un top 10.");
       return;
     }
 

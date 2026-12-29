@@ -9,12 +9,14 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Khởi động lại bot",
-			en: "Restart bot"
+			en: "Restart bot",
+			fr: "Redémarrer le bot"
 		},
 		category: "Owner",
 		guide: {
 			vi: "   {pn}: Khởi động lại bot",
-			en: "   {pn}: Restart bot"
+			en: "   {pn}: Restart bot",
+			fr: "   {pn} : redémarrer le bot"
 		}
 	},
 
@@ -24,6 +26,9 @@ module.exports = {
 		},
 		en: {
 			restartting: "🔄 | Restarting bot..."
+		},
+		fr: {
+			restartting: "🔄 | Redémarrage du bot en cours…"
 		}
 	},
 

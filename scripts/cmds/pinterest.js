@@ -6,8 +6,8 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 15,
     role: 0,
-    shortDescription: "Search images on Pinterest",
-    longDescription: "Search images on Pinterest",
+    shortDescription: { en: "Search images on Pinterest", fr: "Rechercher des images sur Pinterest" },
+    longDescription: { en: "Search images on Pinterest", fr: "Rechercher des images sur Pinterest" },
     category: "downloader",
     guide: {
       en: "{p}pin <search query> -<number of images>"
@@ -19,7 +19,7 @@ onStart: async function ({ api, event, args }) {
     const request = require("request");
     const name = args.join(" ").trim().replace(/\s+/g, " ").replace(/(\s+\|)/g, "|").replace(/\|\s+/g, "|").split("-")[0];
     const number = args.join(" ").trim().replace(/\s+/g, " ").replace(/(\s+\|)/g, "|").replace(/\|\s+/g, "|").split("-")[1] || 6;
-    if(!name || !number ){ return api.sendMessage("Missing Data", event.threadID)}
+    if(!name || !number ){ return api.sendMessage("Informations manquantes", event.threadID)}
     var headers = {
         'authority': 'www.pinterest.com',
         'cache-control': 'max-age=0',

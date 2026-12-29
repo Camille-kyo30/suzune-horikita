@@ -20,8 +20,10 @@ module.exports = {
 
 	langs: {
 		en: {
-			backedUp: "Bot data has been backed up to the scripts/cmds/tmp folder",
-      fr: "Les données du bot ont été sauvegardées dans le dossier scripts/cmds/tmp."
+			backedUp: "Bot data has been backed up to the scripts/cmds/tmp folder"
+		},
+		fr: {
+			backedUp: "Les données du bot ont été sauvegardées dans le dossier scripts/cmds/tmp."
 		}
 	},
 
