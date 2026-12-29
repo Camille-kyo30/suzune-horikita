@@ -13,7 +13,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Thiết kế thẻ rank theo ý bạn",
-			en: "Design rank card by your own"
+			en: "Design rank card by your own",
+			fr: "Personnaliser l’apparence de ta carte de niveau"
 		},
 		category: "rank",
 		guide: {
@@ -69,6 +70,19 @@ module.exports = {
 					[`${__dirname}/assets/guide/customrankcard_1.jpg`]: "https://i.ibb.co/BZ2Qgs1/image.png",
 					[`${__dirname}/assets/guide/customrankcard_2.png`]: "https://i.ibb.co/wy1ZHHL/image.png"
 				}
+			},
+			fr: {
+				body: "   {pn} [maincolor | subcolor | linecolor | expbarcolor | progresscolor | alphasubcolor | textcolor | namecolor | expcolor | rankcolor | levelcolor | reset] <valeur>"
+					+ "\\n   maincolor / background : couleur de fond principale."
+					+ "\\n   subcolor : couleur de fond secondaire."
+					+ "\\n   linecolor : couleur de la ligne de séparation."
+					+ "\\n   expbarcolor : couleur de la barre d’expérience totale."
+					+ "\\n   progresscolor : couleur de la progression actuelle."
+					+ "\\n   alphasubcolor : opacité du fond secondaire (de 0 à 1)."
+					+ "\\n   textcolor, namecolor, expcolor, rankcolor, levelcolor : couleurs des textes correspondants."
+					+ "\\n   La valeur peut être un code hexadécimal, rgb, rgba, un dégradé ou une URL d’image selon l’option."
+					+ "\\n   {pn} reset : rétablir les couleurs par défaut."
+					+ "\\n   Exemple : {pn} maincolor #fff000"
 			}
 		}
 	},
@@ -91,6 +105,15 @@ module.exports = {
 			success: "Your changes have been saved, here is a preview",
 			reseted: "All settings have been reset to default",
 			invalidAlpha: "Please choose a number from 0 -> 1"
+		},
+		fr: {
+			invalidImage: "URL d’image invalide. Utilise une URL directe vers une image JPG, JPEG, PNG ou GIF.",
+			invalidAttachment: "Le fichier joint n’est pas une image.",
+			invalidColor: "Code couleur invalide. Utilise un code hexadécimal à 6 chiffres ou une couleur rgba.",
+			notSupportImage: "Les URL d’image ne sont pas prises en charge pour l’option « %1 ».",
+			success: "Tes modifications ont été enregistrées. Voici l’aperçu.",
+			reseted: "Tous les paramètres ont été réinitialisés.",
+			invalidAlpha: "Saisis une valeur comprise entre 0 et 1."
 		}
 	},
 
