@@ -4,7 +4,10 @@ module.exports = {
     aliases: ["del"],
     author: "Aminul Sardar",
 role: 2,
-    category: "system"
+    category: "system",
+    shortDescription: { en: "Delete a command file", fr: "Supprimer un fichier de commande" },
+    longDescription: { en: "Delete a file from the commands directory.", fr: "Supprimer un fichier du dossier des commandes." },
+    guide: { en: "{pn} <file name>", fr: "{pn} <nom du fichier>" }
   },
 
   onStart: async function ({ api, event, args }) {
@@ -14,7 +17,7 @@ role: 2,
     const fileName = args[0];
 
     if (!fileName) {
-      api.sendMessage("Please provide a file name to delete.", event.threadID);
+      api.sendMessage("Indique le nom du fichier à supprimer.", event.threadID);
       return;
     }
 
@@ -23,10 +26,10 @@ role: 2,
     fs.unlink(filePath, (err) => {
       if (err) {
         console.error(err);
-        api.sendMessage(`âŽï¸ | Failed to delete ${fileName}.`, event.threadID);
+        api.sendMessage(`âŽï¸ | Échec de la suppression de ${fileName}.`, event.threadID);
         return;
       }
-      api.sendMessage(`âœ…ï¸ ( ${fileName} ) Deleted successfully!`, event.threadID);
+      api.sendMessage(`âœ…ï¸ ( ${fileName} ) Suppression réussie !`, event.threadID);
     });
   }
 };
