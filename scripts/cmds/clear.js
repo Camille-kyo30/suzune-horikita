@@ -17,6 +17,7 @@ module.exports = {
     category: "boxchat",
     guide: {
       en: "{p}{n} [number]",
+      fr: "{p}{n} [nombre] : supprimer les derniers messages envoyés par le bot.",
       fr: "{p}{n} [nombre]"
     }
   },
@@ -36,7 +37,7 @@ module.exports = {
           await api.unsendMessage(message.messageID);
         }
       } catch (error) {
-        console.error("Error occurred while unsending messages:", error);
+        console.error("Erreur lors de la suppression des messages envoyés :", error);
       }
     };
 
