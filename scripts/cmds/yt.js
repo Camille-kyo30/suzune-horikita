@@ -13,8 +13,8 @@ module.exports = {
     author: "Aminul Sardar",
     role: 0,
     category: "media",
-    shortDescription: "Search & download YouTube videos interactively",
-    longDescription: "Search YouTube, show top results, then reply with a number to download the video.",
+    shortDescription: { en: "Search & download YouTube videos interactively", fr: "Rechercher des vidéos YouTube et choisir un résultat" },
+    longDescription: { en: "Search YouTube, show top results, then reply with a number to download the video.", fr: "Rechercher sur YouTube, afficher les résultats puis répondre avec un numéro pour choisir une vidéo." },
     guide: {
       en: "{pn} [search term] - Search YouTube\nReply 1-5 to download the video",
       bn: "{pn} [সার্চ শব্দ] - ইউটিউব সার্চ\n1-5 নম্বর রিপ্লাই করলে ভিডিও ডাউনলোড হবে"
@@ -26,7 +26,7 @@ module.exports = {
     const messageID = event.messageID;
 
     const query = args.join(" ").trim();
-    if (!query) return api.sendMessage("❌ Please provide a search term!", threadID, messageID);
+    if (!query) return api.sendMessage("❌ Saisis un terme de recherche !", threadID, messageID);
 
     try {
       // Fixed: Using correct search API endpoint
