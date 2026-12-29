@@ -21,8 +21,8 @@ module.exports = {
 				+ "\n   {pn} list: Xem danh sách lệnh bỏ qua",
 			en: "   {pn} add <commandName>: Add command to ignore list",
 			fr: "   {pn} add <commande> : autoriser une commande malgré le mode administrateur"
-				+ "\n   {pn} del <commandName>: Remove command from ignore list"
-				+ "\n   {pn} list: View ignore list"
+				+ "\n   {pn} del <commande> : retirer une commande de la liste"
+				+ "\n   {pn} list : afficher la liste des commandes autorisées"
 		}
 	},
 
@@ -46,6 +46,17 @@ module.exports = {
 			commandNotInList: "❌ Command \"%1\" not in ignore list",
 			commandDeleted: "✅ Removed command \"%1\" from ignore list",
 			ignoreList: "📑 Ignore list in adminonly:\n%1"
+		}
+		,
+		fr: {
+			missingCommandNameToAdd: "⚠️ Saisis le nom de la commande à autoriser.",
+			missingCommandNameToDelete: "⚠️ Saisis le nom de la commande à retirer de la liste.",
+			commandNotFound: "❌ La commande « %1 » est introuvable.",
+			commandAlreadyInList: "❌ La commande « %1 » figure déjà dans la liste.",
+			commandAdded: "✅ La commande « %1 » peut être utilisée malgré le mode administrateur.",
+			commandNotInList: "❌ La commande « %1 » ne figure pas dans la liste.",
+			commandDeleted: "✅ La commande « %1 » a été retirée de la liste.",
+			ignoreList: "📑 Commandes autorisées malgré le mode administrateur :\\n%1"
 		}
 	},
 
