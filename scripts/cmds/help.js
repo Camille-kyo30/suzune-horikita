@@ -16,6 +16,7 @@ module.exports = {
 		},
 		category: "info",
 		guide: {
+			fr: "{pn} [page]\n{pn} <nom de commande>",
 			en: "{pn} [page]\n{pn} <command name>",
 			vi: "{pn} [trang]\n{pn} <tên lệnh>"
 		}
@@ -51,8 +52,8 @@ module.exports = {
 		fr: {
 			pageNotFound: "⚠️ La page %1 n’existe pas.",
 			commandNotFound: "⚠️ La commande « %1 » est introuvable.",
-			helpList: "╔═════•| ♟️ |•═════╗\\n SUZUNE HORIKITA\\n╚═════•| ♟️ |•═════╝\\n\\n📚 PAGE %1/%2\\n\\n%3\\n━━━━━━━━━━━━━━━━",
-			commandInfo: "╔═════•| 📘 |•═════╗\\n DÉTAILS DE LA COMMANDE\\n╚═════•| 📘 |•═════╝\\n\\n🔹 Nom : %1\\n🔹 Description : %2\\n🔹 Autorisation : %3\\n🔹 Version : %4\\n🔹 Auteur : %5\\n\\n💡 Utilisation :\\n%6\\n\\n━━━━━━━━━━━━━━━━"
+			helpList: "╔═════•| ♟️ |•═════╗\n SUZUNE HORIKITA\n╚═════•| ♟️ |•═════╝\n\n📚 PAGE %1/%2\n\n%3\n━━━━━━━━━━━━━━━━",
+			commandInfo: "╔═════•| 📘 |•═════╗\n DÉTAILS DE LA COMMANDE\n╚═════•| 📘 |•═════╝\n\n🔹 Nom : %1\n🔹 Description : %2\n🔹 Autorisation : %3\n🔹 Version : %4\n🔹 Auteur : %5\n\n💡 Utilisation :\n%6\n\n━━━━━━━━━━━━━━━━"
 		},
 		vi: {
 			pageNotFound: "⚠️ Trang %1 không tồn tại.",
@@ -94,7 +95,10 @@ module.exports = {
 				return message.reply(getLang("commandNotFound", args[0]));
 
 			const cfg = command.config;
-			const usage = (cfg.guide?.fr || cfg.guide?.en || cfg.guide || "")
+			const langPath = path.join(__dirname, "../../languages/cmds", `${global.GoatBot.config.language || "en"}.js`);
+			const commandTranslations = fs.existsSync(langPath) ? require(langPath) : {};
+			const translatedCommand = commandTranslations[cfg.name] || {};
+			const usage = (translatedCommand.guide || cfg.guide?.fr || cfg.guide?.en || cfg.guide || "")
 				.replace(/\{pn\}/g, prefix + cfg.name);
 
 			const roleText =
@@ -105,7 +109,7 @@ module.exports = {
 			return message.reply(
 				getLang("commandInfo",
 					cfg.name,
-					cfg.description?.fr || cfg.description?.en || cfg.description || "Aucune description",
+					translatedCommand.description || cfg.description?.fr || cfg.description?.en || cfg.description || "Aucune description",
 					roleText,
 					cfg.version || "1.0",
 					cfg.author || "Unknown",
