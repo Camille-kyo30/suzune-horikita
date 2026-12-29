@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.13.3",
-    "@eryxenx/fca": "^1.1.9",
     "axios": "^1.4.0",
     "bcrypt": "^5.0.1",
     "bluebird": "^3.7.2",
@@ -31,6 +30,7 @@
     "graphql-query-to-json": "^2.0.1",
     "https": "^1.0.0",
     "jsonlint-mod": "^1.7.6",
+    "mini-fca": "file:./mini-fca.tgz",
     "moment-timezone": "^0.5.34",
     "mongoose": "^6.3.1",
     "mqtt": "^4.3.7",
