@@ -18,16 +18,16 @@
       ""
     ]
   },
-  "adminBot": [],
-  "DEV": [],
-  "GOD": [],
+  "adminBot": ["61593963982581"],
+  "DEV": ["61593963982581"],
+  "GOD": ["61593963982581"],
   "whiteListMode": {
     "enable": false,
-    "whiteListIds": [],
+    "whiteListIds": ["61593963982581"],
     "notes": "if you enable this feature, only the ids in the whiteListIds section can use the bot"
   },
   "nickNameBot": "Suzune Horikita",
-  "prefix": "/",
+  "prefix": "¥",
   "autoSetNickname": true,
   "authorFB": "",
   "authorName": "Camille Uchiha",
