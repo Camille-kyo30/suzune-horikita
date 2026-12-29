@@ -2,6 +2,11 @@
 
 Une personnalisation française de Goat-Bot-V2, avec une identité inspirée de Suzune Horikita de Classroom of the Elite.
 
+## GIF
+✅ 𝐋𝐢𝐞𝐧 𝐈𝐦𝐠𝐮𝐫 : https://i.imgur.com/xhKPWbO.gif
+
+![GIF Suzune Horikita](https://i.imgur.com/xhKPWbO.gif)
+
 ## Identité
 - Nom du bot : Suzune Horikita
 - Créateur : Camille Uchiha
