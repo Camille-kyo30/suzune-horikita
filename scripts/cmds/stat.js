@@ -42,14 +42,14 @@ module.exports = {
 
       const timeStart = Date.now();
       await api.sendMessage({
-        body: "wait a sec boss🌝",
+        body: "Patiente un instant… 🌝",
       }, event.threadID);
 
       const ping = Date.now() - timeStart;
 
-      let pingStatus = "Not smooth throw your router, buddy";
+      let pingStatus = "Connexion lente : vérifie ton réseau.";
       if (ping < 400) {
-        pingStatus = "Smooth like your tiny fingers";
+        pingStatus = "Connexion fluide.";
       }
 
       // Assuming global.utils.getStreamFromURL(img) is correctly defined
@@ -57,12 +57,12 @@ module.exports = {
       const attachment = await global.utils.getStreamFromURL(imgURL);
 
       api.sendMessage({
-        body: `👾 | Bot running time\n☞ ${uptimeString}\n\n📅 | Date: ${date}\n\n⏰| Time: ${time}\n\n🐉 | Total Users\n☞ ${allUsers.length}\n\n🌸 | Total threads\n☞ ${allThreads.length}\n\n🌝 | Ping: ${ping}ms\n\nPing status: ${pingStatus}`,
+        body: `👾 | Temps de fonctionnement du bot\n☞ ${uptimeString}\n\n📅 | Date : ${date}\n\n⏰ | Heure : ${time}\n\n🐉 | Nombre total d’utilisateurs\n☞ ${allUsers.length}\n\n🌸 | Nombre de groupes\n☞ ${allThreads.length}\n\n🌝 | Latence : ${ping} ms\n\nÉtat de la connexion : ${pingStatus}`,
         attachment: attachment,
       }, event.threadID);
     } catch (error) {
       console.error(error);
-      api.sendMessage("An error occurred while retrieving data.", event.threadID);
+      api.sendMessage("Une erreur est survenue lors de la récupération des statistiques.", event.threadID);
     }
   }
 };
