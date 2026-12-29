@@ -33,6 +33,10 @@ module.exports = {
     en: {
       added: "✅ | Added admin role for user:\n%1",
       alreadyAdmin: "\n⚠ | User already has admin role:\n%1",
+    },
+    fr: {
+      added: "✅ | Droits d’administration accordés au compte configuré :\\n%1",
+      alreadyAdmin: "\n⚠ | Le compte configuré possède déjà les droits d’administration :\\n%1"
     }
   },
 
