@@ -48,7 +48,6 @@ module.exports = {
 			noBlock: "✅ | Aucun compte inaccessible n’a été trouvé.",
 			noMsg: "✅ | Aucun membre n’a envoyé moins de %1 message(s)."
 		}
-		}
 	},
 
 	onStart: async function ({ api, args, threadsData, message, event, commandName, getLang }) {

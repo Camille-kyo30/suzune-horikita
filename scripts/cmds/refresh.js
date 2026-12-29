@@ -57,7 +57,6 @@ module.exports = {
 			errorRefreshMyUser: "❌ | Impossible d’actualiser tes informations.",
 			errorRefreshUserTarget: "❌ | Impossible d’actualiser les informations du membre %1."
 		}
-		}
 	},
 
 	onStart: async function ({ args, threadsData, message, event, usersData, getLang }) {

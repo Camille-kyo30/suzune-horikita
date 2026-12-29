@@ -41,7 +41,6 @@ module.exports = {
 			turnedOff: "Les notifications de changement de niveau sont désactivées.",
 			notiMessage: "🎉🎉 Félicitations ! Tu viens d’atteindre le niveau %1."
 		}
-		}
 	},
 
 	onStart: async function ({ message, event, threadsData, args, getLang }) {

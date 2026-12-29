@@ -51,7 +51,6 @@ module.exports = {
 			successDashboard: "✅ Les données du tableau de bord ont été synchronisées de JSON vers SQLite.",
 			successGlobal: "✅ Les données globales ont été synchronisées de JSON vers SQLite."
 		}
-		}
 	},
 
 	onStart: async function ({ args, message, threadModel, userModel, dashBoardModel, globalModel, getLang }) {
