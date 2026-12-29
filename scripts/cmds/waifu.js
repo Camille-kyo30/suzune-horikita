@@ -11,7 +11,7 @@ module.exports = {
     shortDescription: { en: "Get a random anime character image", fr: "Afficher une image aléatoire de personnage d’anime" },
     longDescription: { en: "Get a random anime character image.", fr: "Obtenir une image aléatoire de personnage d’anime." },
     category: "anime",
-    guide: { en: "{pn}", fr: "{pn}" }
+    guide: { en: "{pn}", fr: "{pn} : afficher une image aléatoire de waifu\n{pn} <catégorie> : afficher une image de la catégorie choisie (waifu, neko, etc.)" }
   },
 
   onStart: async function ({ message, args }) {
@@ -33,7 +33,7 @@ module.exports = {
           form.attachment = await global.utils.getStreamFromURL(img);
         message.reply(form);
       } catch (e) {
-        message.reply(`🥺 Not Found`)
+        message.reply("🥺 Image introuvable pour le moment.")
       }
 
 
