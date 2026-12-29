@@ -23,7 +23,7 @@ module.exports = {
     category: 'admin',
     guide: {
       en: '{p}autorestart on / off',
-      fr: '{p}autorestart on / off',
+      fr: '{p}autorestart on : activer le redémarrage automatique ; {p}autorestart off : le désactiver.',
     },
   },
 
