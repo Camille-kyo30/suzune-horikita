@@ -295,6 +295,92 @@ const responseTranslations = {
     "noAudio": "Désolé, aucun fichier audio de moins de 26 Mo n'a été trouvé.",
     "info": "💠 Titre : %1\\n🏪 Chaîne : %2\\n👨‍👩‍👧‍👦 Abonnés : %3\\n⏱ Durée : %4\\n👀 Vues : %5\\n👍 Mentions J'aime : %6\\n🆙 Date de publication : %7\\n🔠 Identifiant : %8\\n🔗 Lien : %9",
     "listChapter": "\\n📖 Liste des chapitres : %1\\n"
+  },
+  grouptag: {
+    noGroupTagName:"Saisis le nom du groupe de mentions.",
+    noMention:"Mentionne au moins un membre à ajouter au groupe de mentions.",
+    addedSuccess:"Membres ajoutés :\n%1\nau groupe de mentions « %2 ».",
+    addedSuccess2:"Groupe de mentions « %1 » créé avec les membres suivants :\n%2",
+    existedInGroupTag:"Ces membres :\n%1\nfigurent déjà dans le groupe « %2 ».",
+    notExistedInGroupTag:"Ces membres :\n%1\nne figurent pas dans le groupe « %2 ».",
+    noExistedGroupTag:"Le groupe de mentions « %1 » n'existe pas dans cette conversation.",
+    noExistedGroupTag2:"Aucun groupe de mentions n'a été créé dans cette conversation.",
+    noMentionDel:"Mentionne les membres à retirer du groupe « %1 ».",
+    deletedSuccess:"Membres retirés :\n%1\ndu groupe « %2 ».",
+    deletedSuccess2:"Le groupe de mentions « %1 » a été supprimé.",
+    tagged:"Groupe « %1 » :\n%2",
+    noGroupTagName2:"Saisis l'ancien nom et le nouveau nom du groupe, séparés par « | ».",
+    renamedSuccess:"Le groupe « %1 » a été renommé en « %2 ».",
+    infoGroupTag:"📑 | Nom du groupe : « %1 »\n👥 | Nombre de membres : %2\n👨‍👩‍👧‍👦 | Liste des membres :\n%3"
+  },
+  help: {
+    help:"╭─────────────⭓\n%1\n├─────⭔\n│ Page [ %2/%3 ]\n│ Le bot dispose actuellement de %4 commandes utilisables.\n│ » Tape %5help <page> pour afficher la liste des commandes.\n│ » Tape %5help <commande> pour connaître son utilisation.\n├────────⭔\n│ %6\n╰─────────────⭓",
+    help2:"%1├───────⭔\n│ » Le bot dispose actuellement de %2 commandes utilisables.\n│ » Tape %3help <commande> pour connaître son utilisation.\n│ %4\n╰─────────⭓",
+    commandNotFound:"La commande « %1 » n'existe pas.",
+    getInfoCommand:"╭── NOM ────⭓\n│ %1\n├── INFORMATIONS\n│ Description : %2\n│ Autres noms : %3\n│ Alias dans ce groupe : %4\n│ Version : %5\n│ Niveau d'accès : %6\n│ Temps d'exécution : %7 s\n│ Auteur : %8\n├── UTILISATION\n%9\n├── NOTES\n│ Le contenu entre <XXXXX> peut être remplacé.\n│ Le contenu entre [a|b|c] correspond à un choix.\n╰──────⭔",
+    doNotHave:"Aucun",
+    roleText0:"0 (Tous les utilisateurs)",
+    roleText1:"1 (Administrateurs du groupe)",
+    roleText2:"2 (Administrateur du bot)",
+    roleText0setRole:"0 (tous les utilisateurs)",
+    roleText1setRole:"1 (administrateurs du groupe)",
+    pageNotFound:"La page %1 n'existe pas."
+  },
+  moon: {
+    invalidDateFormat:"Saisis une date valide au format JJ/MM/AAAA.",
+    error:"Impossible de récupérer l'image de la lune pour le %1.",
+    invalidDate:"La date %1 n'est pas valide.",
+    caption:"- Image de la lune du %1"
+  },
+  notification: {
+    missingMessage:"Saisis le message à envoyer à tous les groupes.",
+    notification:"Notification de l'administration du bot à tous les groupes (ne réponds pas à ce message).",
+    sendingNotification:"Envoi de la notification de l'administration vers %1 groupe(s)…",
+    sentNotification:"✅ Notification envoyée avec succès à %1 groupe(s).",
+    errorSendingNotification:"Une erreur est survenue lors de l'envoi vers %1 groupe(s) :\n%2"
+  },
+  prefix: {
+    reset:"Ton préfixe a été réinitialisé à sa valeur par défaut : %1",
+    onlyAdmin:"Seul l'administrateur du bot peut modifier le préfixe global.",
+    confirmGlobal:"Réagis à ce message pour confirmer la modification du préfixe global.",
+    confirmThisThread:"Réagis à ce message pour confirmer la modification du préfixe de ce groupe.",
+    successGlobal:"Le préfixe global du bot est maintenant : %1",
+    successThisThread:"Le préfixe de ce groupe est maintenant : %1",
+    myPrefix:"🌐 Préfixe global : %1\n🛸 Préfixe de ce groupe : %2"
+  },
+  rankup: {
+    syntaxError:"Syntaxe incorrecte. Utilise uniquement {pn} on ou {pn} off.",
+    turnedOn:"Les notifications de montée de niveau sont activées.",
+    turnedOff:"Les notifications de montée de niveau sont désactivées.",
+    notiMessage:"🎉🎉 Félicitations ! Tu as atteint le niveau %1."
+  },
+  refresh: {
+    refreshMyThreadSuccess:"✅ Les informations de ton groupe ont été actualisées.",
+    refreshThreadTargetSuccess:"✅ Les informations du groupe %1 ont été actualisées."
+  },
+  sendnoti: {
+    missingGroupName:"Saisis le nom du groupe de notifications.",
+    groupNameExists:"Tu as déjà créé un groupe de notifications nommé %1. Choisis un autre nom.",
+    createdGroup:"Groupe de notifications créé avec succès :\n- Nom : %1\n- Identifiant : %2",
+    missingGroupNameToAdd:"Saisis le nom du groupe de notifications auquel ajouter cette conversation.",
+    groupNameNotExists:"Tu n'as créé ou ne gères aucun groupe de notifications nommé « %1 ».",
+    notAdmin:"Tu n'es pas administrateur de cette conversation.",
+    added:"Cette conversation a été ajoutée au groupe de notifications : %1",
+    missingGroupNameToDelete:"Saisis le nom du groupe de notifications dont tu veux retirer cette conversation.",
+    notInGroup:"Cette conversation ne figure pas dans le groupe de notifications « %1 ».",
+    deleted:"Cette conversation a été retirée du groupe de notifications : %1",
+    failed:"Échec de l'envoi de la notification à %1 groupe(s) :\n%2",
+    missingGroupNameToRemove:"Saisis le nom du groupe de notifications à supprimer.",
+    removed:"Groupe de notifications supprimé : %1",
+    missingGroupNameToSend:"Saisis le nom du groupe de notifications auquel envoyer le message.",
+    groupIsEmpty:"Le groupe de notifications « %1 » est vide.",
+    sending:"Envoi de la notification à %1 groupe(s)…",
+    success:"Notification envoyée avec succès aux %1 groupes du groupe de notifications « %2 ».",
+    notAdminOfGroup:"Le bot n'est pas administrateur de l'un des groupes concernés.",
+    missingGroupNameToView:"Saisis le nom du groupe de notifications dont tu veux afficher les informations.",
+    groupInfo:"- Nom du groupe : %1\n- Identifiant : %2\n- Créé le : %3\n%4",
+    groupInfoHasGroup:"- Conversations incluses :\n%1",
+    noGroup:"Tu n'as créé et ne gères aucun groupe de notifications."
   }
 
 };
