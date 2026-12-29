@@ -6,14 +6,17 @@ module.exports = {
     author: "Aminul Sardar",
     role: 0,
     shortDescription: {
-      en: "Displays the bot's uptime."
+      en: "Displays the bot's uptime.",
+      fr: "Afficher depuis combien de temps le bot fonctionne."
     },
     longDescription: {
-      en: "Shows how long the bot has been running in days, hours, minutes, and seconds."
+      en: "Shows how long the bot has been running in days, hours, minutes, and seconds.",
+      fr: "Indiquer la durée de fonctionnement du bot en jours, heures, minutes et secondes."
     },
     category: "System",
     guide: {
-      en: "Type {p}uptime to see how long the bot has been running."
+      en: "Type {p}uptime to see how long the bot has been running.",
+      fr: "Utilise {p}uptime pour connaître la durée de fonctionnement du bot."
     }
   },
 
