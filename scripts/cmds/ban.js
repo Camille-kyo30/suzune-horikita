@@ -33,12 +33,10 @@ module.exports = {
 			noName: "Facebook user",
 			noData: "📑 | No users are banned in this chat",
 			listBanned: "📑 | List of banned users (page %1/%2)",
-			content: "%1/ %2 (%3)\nReason: %4\nBanned on: %5\n\n",
+			content: "%1/ %2 (%3)\\nReason: %4\\nBanned on: %5\\n\\n",
 			needAdminToKick: "⚠️ | %1 (%2) is banned but the bot lacks admin rights. Grant admin to allow automatic kick.",
-			bannedKick: "⚠️ | %1 was already banned!\nUID: %2\nReason: %3\nTime: %4\n\nBot automatically kicked this user"
-		}
+			bannedKick: "⚠️ | %1 was already banned!\\nUID: %2\\nReason: %3\\nTime: %4\\n\\nBot automatically kicked this user"
 		},
-	langs: {
 		fr: {
 			notFoundTarget: "⚠️ | Mentionne la personne à bannir, saisis son identifiant ou son lien Facebook, ou réponds à son message",
 			notFoundTargetUnban: "⚠️ | Mentionne la personne à débannir, saisis son identifiant ou son lien Facebook, ou réponds à son message",
@@ -53,12 +51,11 @@ module.exports = {
 			noName: "Utilisateur Facebook",
 			noData: "📑 | Aucun membre n’est banni dans cette conversation",
 			listBanned: "📑 | Liste des membres bannis (page %1/%2)",
-			content: "%1/ %2 (%3)\nReason: %4\nBanned on: %5\n\n",
+			content: "%1/ %2 (%3)\\nMotif : %4\\nDate du bannissement : %5\\n\\n",
 			needAdminToKick: "⚠️ | %1 (%2) est banni, mais le bot n’a pas les droits d’administrateur. Accorde-lui ces droits pour permettre son retrait automatique.",
-			bannedKick: "⚠️ | %1 was already banned!\nUID: %2\nReason: %3\nTime: %4\n\nBot automatically kicked this user"
+			bannedKick: "⚠️ | %1 était déjà banni !\\nIdentifiant : %2\\nMotif : %3\\nDate : %4\\n\\nLe bot a automatiquement retiré ce membre"
 		}
-	},
-	},
+	}
 
 	onStart: async function ({ message, event, args, threadsData, getLang, usersData, api }) {
 		const { members, adminIDs } = await threadsData.get(event.threadID);
