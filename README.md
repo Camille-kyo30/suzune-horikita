@@ -5,7 +5,9 @@ Une personnalisation française de Goat-Bot-V2, avec une identité inspirée de 
 ## GIF
 ✅ 𝐋𝐢𝐞𝐧 𝐈𝐦𝐠𝐮𝐫 : https://i.imgur.com/xhKPWbO.gif
 
-![GIF Suzune Horikita](https://i.imgur.com/xhKPWbO.gif)
+<p align="center">
+  <img src="https://i.imgur.com/xhKPWbO.gif" alt="GIF Suzune Horikita" width="500">
+</p>
 
 ## Identité
 - Nom du bot : Suzune Horikita
