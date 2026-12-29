@@ -17,7 +17,9 @@ module.exports = {
 			vi: "   {pn}: Nhận quà hàng ngày"
 				+ "\n   {pn} info: Xem thông tin quà hàng ngày",
 			en: "   {pn}"
-				+ "\n   {pn} info: View daily gift information"
+				+ "\n   {pn} info: View daily gift information",
+			fr: "   {pn} : récupérer la récompense quotidienne"
+				+ "\n   {pn} info : afficher le détail des récompenses quotidiennes"
 		},
 		envConfig: {
 			rewardFirstDay: {
@@ -49,6 +51,17 @@ module.exports = {
 			sunday: "Sunday",
 			alreadyReceived: "You have already received the gift",
 			received: "You have received %1 coin and %2 exp"
+		},
+		fr: {
+			monday: "Lundi",
+			tuesday: "Mardi",
+			wednesday: "Mercredi",
+			thursday: "Jeudi",
+			friday: "Vendredi",
+			saturday: "Samedi",
+			sunday: "Dimanche",
+			alreadyReceived: "Tu as déjà récupéré ta récompense quotidienne.",
+			received: "Tu as reçu %1 pièces et %2 points d’expérience."
 		}
 	},
 
