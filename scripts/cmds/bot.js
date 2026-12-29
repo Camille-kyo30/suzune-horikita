@@ -8,8 +8,8 @@ module.exports = {
     countDown: 0,
     role: 0,
     aliases: ["jaan", "janu", "bby"],
-    shortDescription: "Jan AI চ্যাটবট",
-    longDescription: "Jan AI বট যেটা শেখানো যেতে পারে এবং প্রশ্নের উত্তর দিতে পারে।",
+    shortDescription: { en: "Jan AI chatbot", fr: "Discuter avec le chatbot Jan AI" },
+    longDescription: { en: "Jan AI chatbot that can be taught and answer questions.", fr: "Chatbot Jan AI qui peut apprendre des réponses et répondre aux questions." },
     category: "jan",
     guide: `{pn} <message>
 {pn} teach <প্রশ্ন> - <উত্তর>
