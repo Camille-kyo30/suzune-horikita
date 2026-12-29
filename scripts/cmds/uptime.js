@@ -31,12 +31,12 @@ module.exports = {
     const uptimeString = `${days}d ${hours}h ${minutes}m ${seconds}s`;
 
     const message = `
-🤖 Bot Uptime Information 🤖
+🤖 Informations sur le fonctionnement du bot 🤖
 
-⏳ Total Time Running:
+⏳ Durée totale de fonctionnement :
 💫 ${uptimeString}
 
-👑 Bot by: Aminulsardar
+👑 Créateur du bot : Aminulsardar
 `;
 
     return api.sendMessage(message, event.threadID);
