@@ -1,5 +1,5 @@
 // Descriptions et guides français des commandes Suzune Horikita.
-const commands = require("./en");
+const commands = JSON.parse(JSON.stringify(require("./en")));
 const translations = {
   onlyadminbox:{description:"Réserver l'utilisation du bot aux administrateurs du groupe.",guide:"{pn} [on | off]"},
   adduser:{description:"Ajouter un membre à la conversation de groupe.",guide:"{pn} [lien du profil | identifiant]"},
