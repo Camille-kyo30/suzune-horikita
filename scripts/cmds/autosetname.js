@@ -12,7 +12,7 @@ module.exports = {
 		cooldowns: 5,
 		role: 1,
 		description: {
-			en: "Automatically set nickname for new members joining the chat group"
+			en: "Automatically set nickname for new members joining the chat group", fr: "Définir automatiquement le surnom des nouveaux membres du groupe"
 		},
 		category: "box chat",
 		guide: {
