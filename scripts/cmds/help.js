@@ -12,6 +12,7 @@ module.exports = {
 		role: 0,
 		description: {
 			en: "View all commands and usage",
+			fr: "Afficher toutes les commandes et leur utilisation",
 			vi: "Xem tất cả lệnh và cách dùng"
 		},
 		category: "info",
