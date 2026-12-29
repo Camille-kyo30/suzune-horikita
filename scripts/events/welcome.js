@@ -12,6 +12,9 @@ module.exports = {
   },
 
   langs: {
+    fr: {
+      defaultWelcomeMessage: `Bienvenue {userName} 🎉\n\nNombre total de membres : {membersCount}\nNombre total d’administrateurs : {adminsCount}\n\nDate et heure : {dateTime}`
+    },
     en: {
       defaultWelcomeMessage: `Welcome {userName} 🎉
 
@@ -28,10 +31,10 @@ Time: {dateTime}`
     const { threadID } = event;
     const dataAddedParticipants = event.logMessageData.addedParticipants;
 
-    // If new member is bot, skip
+    // Si le nouveau membre est le bot, ne rien faire
     if (dataAddedParticipants.some(item => item.userFbId === api.getCurrentUserID())) return;
 
-    // Init temp storage for this thread
+    // Initialise le stockage temporaire de ce groupe
     if (!global.temp.welcomeEvent[threadID]) {
       global.temp.welcomeEvent[threadID] = { joinTimeout: null, dataAddedParticipants: [] };
     }
