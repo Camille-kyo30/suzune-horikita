@@ -7,11 +7,11 @@ module.exports = {
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "View your balance or the balance of the tagged user"
+			en: "View your balance or the balance of the tagged user", fr: "Afficher ton solde ou celui du membre mentionné"
 		},
 		category: "economy",
 		guide: {
-			en: "   {pn}: view your balance\n   {pn} <@tag>: view the balance of the tagged user"
+			en: "   {pn}: view your balance\n   {pn} <@tag>: view the balance of the tagged user", fr: "   {pn} : afficher ton solde\n   {pn} <@mention> : afficher le solde du membre mentionné"
 		}
 	},
 
