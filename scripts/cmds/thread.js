@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Quản lý các nhóm chat trong hệ thống bot",
-			en: "Manage group chat in bot system"
+			en: "Manage group chat in bot system",
+			fr: "Rechercher, bannir et gérer les groupes enregistrés dans le bot"
 		},
 		category: "owner",
 		guide: {
