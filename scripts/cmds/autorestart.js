@@ -32,22 +32,22 @@ module.exports = {
 
     if (command === 'on') {
       if (isAutoRestartEnabled) {
-        api.sendMessage('Le redémarrage automatique est déjà activé.', event.threadID);
+        api.sendMessage('Auto restart is already enabled.', event.threadID);
       } else {
         isAutoRestartEnabled = true;
-        api.sendMessage('Le redémarrage automatique est activé. Le bot redémarrera toutes les 10 minutes.', event.threadID);
+        api.sendMessage('Auto restart is now enabled. Bot will restart every 10 minutes.', event.threadID);
         startAutoRestart(api, event.threadID);
       }
     } else if (command === 'off') {
       if (!isAutoRestartEnabled) {
-        api.sendMessage('Le redémarrage automatique est déjà désactivé.', event.threadID);
+        api.sendMessage('Auto restart is already disabled.', event.threadID);
       } else {
         isAutoRestartEnabled = false;
         clearInterval(restartIntervalId);
-        api.sendMessage('Le redémarrage automatique est désactivé.', event.threadID);
+        api.sendMessage('Auto restart is now disabled.', event.threadID);
       }
     } else {
-      api.sendMessage('Saisis `{p}autorestart on` pour démarrer ou `{p}autorestart off` pour arrêter.', event.threadID);
+      api.sendMessage('Please type `{p}autorestart on` to start, and `{p}autorestart off` to stop.', event.threadID);
     }
   },
 };
@@ -59,7 +59,7 @@ function startAutoRestart(api, threadID) {
 }
 
 function restartBot(api, threadID) {
-  const restartMessage = '🔄 | Redémarrage du bot…';
+  const restartMessage = '🔄 | Restarting bot...';
   api.sendMessage(restartMessage, threadID);
 
   // Assuming your bot is running through PM2, replace 'YourBotName' with your actual bot name.
