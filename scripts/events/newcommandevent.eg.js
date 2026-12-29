@@ -7,6 +7,14 @@
  */
 
 /**
+ * @Français
+ * Pour créer un événement, vous devez connaître les bases de JavaScript : variables, fonctions, boucles, tableaux, objets, promesses et async/await. Documentation : https://developer.mozilla.org/fr/docs/Web/JavaScript
+ * Vous devez également connaître Node.js (require, module.exports, etc.) : https://nodejs.org/fr/docs
+ * Pour les méthodes de l’API Facebook non officielle (api.sendMessage, api.changeNickname, etc.), consultez la documentation du projet FCA utilisé.
+ * Un fichier dont le nom se termine par `.eg.js` n’est pas chargé par le bot. Pour l’activer, créez une copie avec l’extension `.js`.
+ */
+
+/**
  * @English
  * First you need to have knowledge of javascript such as variables, functions, loops, arrays, objects, promise, async/await, ... you can learn more at here: https://developer.mozilla.org/en-US/docs/Web/JavaScript or here: https://www.w3schools.com/js/
  * Next is knowledge of Nodejs such as require, module.exports, ... you can learn more at here: https://nodejs.org/en/docs/
@@ -16,10 +24,10 @@
 
 module.exports = {
 	config: {
-		name: "commandName", // Name of command, it must be unique to identify with other commands
-		version: "1.0", // Version of command
-		author: "Aminul Sardar", // Author of command
-		category: "events" // Category of command, it must be "events" to identify with other commands
+		name: "commandName", // Nom de l’événement, il doit être unique
+		version: "1.0", // Version de l’événement
+		author: "Aminul Sardar", // Auteur de l’événement
+		category: "events" // Catégorie de l’événement : doit être "events"
 	},
 
 	langs: {
@@ -27,26 +35,30 @@ module.exports = {
 			hello: "xin chào thành viên mới",
 			helloWithName: "xin chào thành vien mới, id facebook của bạn là %1"
 		}, // Vietnamese language
+		fr: {
+			hello: "Bienvenue dans le groupe !",
+			helloWithName: "Bienvenue dans le groupe ! Ton identifiant Facebook est %1."
+		},
 		en: {
 			hello: "hello new member",
 			helloWithName: "hello new member, your facebook id is %1"
 		} // English language
 	},
 
-	// onStart is a function that will be executed when has new event in group (see more at https://github.com/ntkhang03/fb-chat-api/blob/master/DOCS.md#apilistenmqttcallback (Event Type: "event"))
+	// onStart est exécutée lorsqu’un nouvel événement survient dans le groupe.
 	onStart: async function ({ api, usersData, threadsData, message, event, userModel, threadModel, prefix, dashBoardModel, globalModel, dashBoardData, globalData, envCommands, envEvents, envGlobal, role, getLang , commandName }) {
-		// YOUR CODE HERE, use console.log() to see all properties in variables above
+		// Écrivez votre code ici. Utilisez console.log() pour examiner les variables ci-dessus.
 
-		// example when user join group
+		// Exemple : lorsqu’un membre rejoint le groupe
 
-		// check if event is user join group, see more at https://github.com/ntkhang03/fb-chat-api/blob/master/DOCS.md#apilistenmqttcallback
+		// Vérifie si l’événement correspond à l’arrivée d’un membre.
 		if (event.logMessageType == "log:subscribe") { 
-			// getLang is a function to get language of command
+			// getLang permet de récupérer un message dans la langue configurée.
 
-			// getLang without parameter is a function to get language of command without parameter
+			// Sans paramètre supplémentaire, getLang renvoie le message tel quel.
 			message.send(getLang("hello"));
 
-			// getLang with parameter is a function to get language of command with parameter (delete // in line below to test)
+			// Avec un paramètre, getLang remplace %1 par la valeur fournie (retirez // sur la ligne suivante pour tester).
 			// message.send(getLang("helloWithName", event.logMessageData.addedParticipants[0].fullName));
 		}
 	}
