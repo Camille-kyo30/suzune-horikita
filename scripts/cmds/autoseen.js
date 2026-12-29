@@ -5,7 +5,7 @@ author: "Aminul Sardar",
 role: 0,
 shortDescription: { en: "Text to image", fr: "Générer une image à partir d’une description" },
 guide: { en: "{pn} <query>", fr: "{pn} <description>" },
-category: "midjorney"
+category: "utility"
 },
 onStart: async function ({ message, args }) {
 var prompt = args.join(" ");

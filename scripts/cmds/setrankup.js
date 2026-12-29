@@ -10,7 +10,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Cấu hình rankup",
-			en: "Configure rankup"
+			en: "Configure rankup",
+			fr: "Configurer le message de promotion de rang"
 		},
 		category: "owner",
 		guide: {
@@ -43,6 +44,11 @@ module.exports = {
 			changedMessage: "Changed rankup message to: %1",
 			missingAttachment: "You must attach an image to configure the rankup image",
 			changedAttachment: "Successfully added %1 attachment to rankup"
+		},
+		fr: {
+			changedMessage: "Message de promotion défini sur : %1",
+			missingAttachment: "Joins une image ou fournis un lien pour configurer la pièce jointe.",
+			changedAttachment: "%1 pièce(s) jointe(s) ajoutée(s) au message de promotion."
 		}
 	},
 

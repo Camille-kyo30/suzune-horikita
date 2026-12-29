@@ -12,6 +12,7 @@ module.exports = {
     },
     longDescription: {
       en: "Use this command to list all group chats the bot is currently in.",
+      fr: "Utilise cette commande pour afficher les groupes auxquels le bot est connecté.",
       fr: "Utilise cette commande pour afficher les groupes auxquels le bot est actuellement connecté."
     },
     category: "owner",

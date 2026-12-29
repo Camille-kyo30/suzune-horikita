@@ -23,7 +23,7 @@ module.exports = {
   onStart: async function ({ api, event, args }) {
     const threadID = event.threadID;
     
-    // Default to 50 messages if no argument is provided
+    // Par défaut, le bot vérifie les 50 derniers messages
     const numMessages = args[0] ? parseInt(args[0]) : 50;
 
     const unsendBotMessages = async () => {

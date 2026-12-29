@@ -46,7 +46,7 @@ module.exports = {
       form.doc_id = "4108254489275063";
     }
     else {
-      return api.sendMessage("Please select <add | del > <target number | or \"all\">", event.threadID, event.messageID);
+      return api.sendMessage("Choisis <add | del> <numéro de demande | all>", event.threadID, event.messageID);
     }
 
     let targetIDs = args.slice(1);

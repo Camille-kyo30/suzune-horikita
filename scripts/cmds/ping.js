@@ -10,7 +10,8 @@ module.exports = {
       fr: "Afficher la latence actuelle du bot."
     },
     longDescription: {
-      en: "Displays the current ping of the bot's system."
+      en: "Displays the current ping of the bot's system.",
+      fr: "Mesure la latence actuelle du bot en millisecondes."
     },
     category: "System",
     guide: {

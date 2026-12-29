@@ -12,7 +12,7 @@ module.exports = {
     longDescription: { en: "Jan AI chatbot that can be taught and answer questions.", fr: "Chatbot Jan AI qui peut apprendre des réponses et répondre aux questions." },
     category: "jan",
     guide: `{pn} <message>
-{pn} teach <প্রশ্ন> - <উত্তর>
+{pn} teach <question> - <réponse>
 {pn} count`
   },
 

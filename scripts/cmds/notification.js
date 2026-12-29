@@ -10,11 +10,13 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Gửi thông báo từ admin đến all box",
-			en: "Send notification from admin to all box"
+			en: "Send notification from admin to all box",
+			fr: "Envoyer une annonce de l’administration à tous les groupes"
 		},
 		category: "owner",
 		guide: {
-			en: "{pn} <tin nhắn>"
+			en: "{pn} <message>",
+			fr: "{pn} <message>"
 		},
 		envConfig: {
 			delayPerGroup: 250
@@ -35,6 +37,13 @@ module.exports = {
 			sendingNotification: "Start sending notification from admin bot to %1 chat groups",
 			sentNotification: "✅ Sent notification to %1 groups successfully",
 			errorSendingNotification: "An error occurred while sending to %1 groups:\n%2"
+		},
+		fr: {
+			missingMessage: "Saisis le message à envoyer à tous les groupes.",
+			notification: "Annonce de l’administration du bot à tous les groupes (ne réponds pas à ce message).",
+			sendingNotification: "Envoi de l’annonce à %1 groupes…",
+			sentNotification: "✅ Annonce envoyée avec succès à %1 groupes.",
+			errorSendingNotification: "Une erreur est survenue lors de l’envoi à %1 groupes :\\n%2"
 		}
 	},
 

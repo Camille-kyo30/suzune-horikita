@@ -11,6 +11,7 @@ module.exports = {
 		description: {
 			vi: "Đồng bộ dữ liệu từ json sang sqlite",
 			en: "Synchronize data from json to sqlite",
+			fr: "Synchroniser les données JSON vers SQLite",
 			fr: "Synchroniser les données JSON vers SQLite"
 		},
 		category: "owner",

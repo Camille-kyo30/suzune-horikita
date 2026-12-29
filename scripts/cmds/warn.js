@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "cảnh cáo thành viên trong nhóm, đủ 3 lần ban khỏi box",
-			en: "warn member in group, if they have 3 warns, they will be banned"
+			en: "warn member in group, if they have 3 warns, they will be banned",
+			fr: "Avertir les membres du groupe ; après trois avertissements, ils peuvent être exclus"
 		},
 		category: "box chat",
 		guide: {
@@ -86,6 +87,9 @@ module.exports = {
 			hasBanned: "⚠️ The following members have been warned 3 times before and banned from the box:\n%1",
 			failedKick: "⚠️ An error occurred when kicking the following members:\n%1",
 			userNotInGroup: "⚠️ The user \"%1\" is currently not in your group"
+		},
+		fr: {
+			list: "Liste des membres ayant reçu un avertissement :\\n%1\\n\\nUtilise « %2warn info [@mention | <uid>] » pour consulter les détails.", listBan: "Membres ayant reçu trois avertissements et ayant été exclus :\\n%1", listEmpty: "Aucun membre n’a reçu d’avertissement dans ce groupe.", listBanEmpty: "Aucun membre n’a été exclu pour trois avertissements.", invalidUid: "Saisis un identifiant valide pour consulter les informations.", noData: "Aucune donnée disponible.", noPermission: "❌ Seuls les administrateurs du groupe peuvent réintégrer un membre exclu.", invalidUid2: "⚠️ Saisis un identifiant valide pour réintégrer ce membre.", notBanned: "⚠️ L’utilisateur ayant l’identifiant %1 n’a pas été exclu de ce groupe.", unbanSuccess: "✅ Le membre [%1 | %2] peut de nouveau rejoindre le groupe ; ses avertissements ont été retirés.", noPermission2: "❌ Seuls les administrateurs du groupe peuvent retirer les avertissements.", invalidUid3: "⚠️ Saisis l’identifiant ou mentionne le membre concerné.", noData2: "⚠️ Aucune donnée d’avertissement pour l’utilisateur %1.", notEnoughWarn: "❌ %1 ne possède que %2 avertissement(s).", unwarnSuccess: "✅ L’avertissement numéro %1 de [%2 | %3] a été retiré.", noPermission3: "❌ Seuls les administrateurs peuvent réinitialiser les avertissements.", resetWarnSuccess: "✅ Les données d’avertissement ont été réinitialisées.", noPermission4: "❌ Seuls les administrateurs peuvent avertir les membres du groupe.", invalidUid4: "⚠️ Mentionne le membre à avertir ou réponds à l’un de ses messages.", warnSuccess: "⚠️ %1 a reçu son avertissement numéro %2.\\n- UID : %3\\n- Motif : %4\\n- Date : %5\\nTrois avertissements ont été atteints. Pour réintégrer ce membre, utilise « %6warn unban <uid> ».", noPermission5: "⚠️ Le bot doit être administrateur pour exclure les membres concernés.", warnSuccess2: "⚠️ %1 a reçu son avertissement numéro %2.\\n- UID : %3\\n- Motif : %4\\n- Date : %5\\nIl reste %6 avertissement(s) avant l’exclusion.", hasBanned: "⚠️ Membres ayant déjà atteint trois avertissements :\\n%1", failedKick: "⚠️ Impossible d’exclure les membres suivants :\\n%1", userNotInGroup: "⚠️ L’utilisateur « %1 » ne se trouve plus dans ce groupe."
 		}
 	},
 

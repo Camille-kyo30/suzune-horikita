@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Tạo/xem/thêm/sửa/đổi vị trí/xóa nội quy nhóm của bạn",
-			en: "Create/view/add/edit/change position/delete group rules of you"
+			en: "Create/view/add/edit/change position/delete group rules of you",
+			fr: "Créer, consulter, ajouter, modifier, réorganiser ou supprimer les règles du groupe"
 		},
 		category: "box chat",
 		guide: {
@@ -92,6 +93,9 @@ module.exports = {
 			confirmRemove: "⚠️ React to this message with any emoji to confirm remove all group rules",
 			successRemove: "Removed all group rules successfully",
 			invalidNumberView: "Please enter the number of the rule you want to view"
+		},
+		fr: {
+			yourRules: "Règles du groupe\\n%1", noRules: "Aucune règle n’a encore été définie. Utilise `%1rules add` pour en ajouter.", noPermissionAdd: "Seuls les administrateurs peuvent ajouter des règles.", noContent: "Saisis le texte de la règle à ajouter.", success: "✅ Nouvelle règle ajoutée.", noPermissionEdit: "Seuls les administrateurs peuvent modifier les règles.", invalidNumber: "Saisis le numéro de la règle à modifier.", rulesNotExist: "La règle numéro %1 n’existe pas.", numberRules: "Le groupe compte actuellement %1 règles.", noContentEdit: "Saisis le nouveau texte de la règle numéro %1.", successEdit: "Règle numéro %1 modifiée : %2", noPermissionMove: "Seuls les administrateurs peuvent réorganiser les règles.", invalidNumberMove: "Saisis les numéros des deux règles à échanger.", sameNumberMove: "Choisis deux numéros de règle différents.", rulesNotExistMove2: "Les règles numéro %1 et %2 n’existent pas.", successMove: "Les règles numéro %1 et %2 ont été échangées.", noPermissionDelete: "Seuls les administrateurs peuvent supprimer des règles.", invalidNumberDelete: "Saisis le numéro de la règle à supprimer.", rulesNotExistDelete: "La règle numéro %1 n’existe pas.", successDelete: "Règle numéro %1 supprimée : %2", noPermissionRemove: "Seuls les administrateurs du groupe peuvent supprimer toutes les règles.", confirmRemove: "⚠️ Réagis à ce message pour confirmer la suppression de toutes les règles.", successRemove: "Toutes les règles du groupe ont été supprimées.", invalidNumberView: "Saisis le numéro de la règle à consulter."
 		}
 	},
 

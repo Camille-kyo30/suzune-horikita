@@ -57,7 +57,7 @@ module.exports = {
         throw new Error('Failed to send message with attachment');
       }
 
-      console.log(`Sent cat image with message ID ${messageID}`);
+      console.log(`Image de chat envoyée, identifiant du message : ${messageID}`);
     } catch (error) {
       console.error(`Failed to send cat image: ${error.message}`);
       api.sendMessage('Désolé, une erreur est survenue lors de l’envoi de l’image du chat. Réessaie plus tard.', event.threadID);
