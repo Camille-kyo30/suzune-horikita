@@ -33,7 +33,8 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Quản lý các tệp lệnh của bạn",
-			en: "Manage your command files"
+			en: "Manage your command files",
+			fr: "Gérer les fichiers des commandes du bot"
 		},
 		category: "owner",
 		guide: {
@@ -44,7 +45,8 @@ module.exports = {
 			en: "   {pn} load <command file name>"
 				+ "\n   {pn} loadAll"
 				+ "\n   {pn} install <url> <command file name>: Download and install a command file from a url, url is the path to the file (raw)"
-				+ "\n   {pn} install <command file name> <code>: Download and install a command file from a code, code is the code of the command"
+				+ "\n   {pn} install <command file name> <code>: Download and install a command file from a code, code is the code of the command",
+			fr: "   {pn} load <nom> : charger une commande.\n   {pn} loadAll : charger toutes les commandes.\n   {pn} unload <nom> : décharger une commande.\n   {pn} install <URL> <nom.js> : installer une commande depuis une URL directe.\n   {pn} install <nom.js> <code> : installer une commande à partir de son code."
 		}
 	},
 
@@ -92,6 +94,28 @@ module.exports = {
 			missingFile: "⚠️ | Command file \"%1\" not found",
 			invalidFileName: "⚠️ | Invalid command file name",
 			unloadedFile: "✅ | Unloaded command \"%1\""
+		}
+		,fr: {
+			missingFileName: "⚠️ | Saisis le nom de la commande à recharger.",
+			loaded: "✅ | La commande « %1 » a été chargée.",
+			loadedError: "❌ | Échec du chargement de « %1 » : %2 — %3",
+			loadedSuccess: "✅ | %1 commande(s) chargée(s).",
+			loadedFail: "❌ | Échec du chargement de %1 commande(s) :\n%2",
+			openConsoleToSeeError: "👀 | Consulte la console pour voir les détails de l’erreur.",
+			missingCommandNameUnload: "⚠️ | Saisis le nom de la commande à décharger.",
+			unloaded: "✅ | La commande « %1 » a été déchargée.",
+			unloadedError: "❌ | Échec du déchargement de « %1 » : %2 — %3",
+			missingUrlCodeOrFileName: "⚠️ | Saisis l’URL ou le code ainsi que le nom du fichier de commande.",
+			missingUrlOrCode: "⚠️ | Saisis l’URL ou le code de la commande à installer.",
+			missingFileNameInstall: "⚠️ | Indique un nom de fichier se terminant par .js.",
+			invalidUrl: "⚠️ | Saisis une URL valide.",
+			invalidUrlOrCode: "⚠️ | Impossible de récupérer le code de la commande.",
+			alreadExist: "⚠️ | Ce fichier existe déjà. Réagis à ce message pour confirmer son remplacement.",
+			installed: "✅ | La commande « %1 » a été installée dans %2.",
+			installedError: "❌ | Échec de l’installation de « %1 » : %2 — %3",
+			missingFile: "⚠️ | Fichier de commande « %1 » introuvable.",
+			invalidFileName: "⚠️ | Nom de fichier de commande invalide.",
+			unloadedFile: "✅ | La commande « %1 » a été déchargée."
 		}
 	},
 
