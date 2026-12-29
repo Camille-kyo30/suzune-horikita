@@ -75,13 +75,237 @@ const responseTranslations = {
   busy: { turnedOff:"✅ Le mode « Ne pas déranger » est désactivé.", turnedOn:"✅ Le mode « Ne pas déranger » est activé.", turnedOnWithReason:"✅ Le mode « Ne pas déranger » est activé. Motif : %1", alreadyOn:"L'utilisateur %1 est actuellement indisponible.", alreadyOnWithReason:"L'utilisateur %1 est indisponible. Motif : %2" },
   callad: { missingMessage:"Saisis le message à envoyer à l'administration.", sendByGroup:"\n- Envoyé depuis le groupe : %1\n- Identifiant du groupe : %2", sendByUser:"\n- Envoyé depuis une conversation privée", content:"\n\nContenu :\n─────────────────\n%1\n─────────────────\nRéponds à ce message pour répondre à l'utilisateur.", success:"Ton message a bien été envoyé à l'administration.", reply:"📍 Réponse de l'administration %1 :\n─────────────────\n%2\n─────────────────\nRéponds à ce message pour continuer la conversation.", replySuccess:"Ta réponse a bien été envoyée à l'administration.", feedback:"📝 Message de l'utilisateur %1 :\n- Identifiant : %2%3\n\nContenu :\n─────────────────\n%4\n─────────────────\nRéponds à ce message pour répondre à l'utilisateur.", replyUserSuccess:"Ta réponse a bien été envoyée à l'utilisateur." },
   cmd: { missingFileName:"⚠️ Saisis le nom de la commande à recharger.", loaded:"✅ La commande « %1 » a été chargée.", loadedError:"❌ Impossible de charger « %1 » :\n%2 : %3", loadedSuccess:"✅ %1 commande(s) chargée(s).", loadedFail:"❌ Échec du chargement de « %1 » :\n%2", missingCommandNameUnload:"⚠️ Saisis le nom de la commande à décharger.", unloaded:"✅ La commande « %1 » a été déchargée.", unloadedError:"❌ Impossible de décharger « %1 » :\n%2 : %3", missingUrlCodeOrFileName:"⚠️ Saisis l'URL ou le code ainsi que le nom du fichier de commande.", missingUrlOrCode:"⚠️ Saisis l'URL ou le code du fichier de commande.", missingFileNameInstall:"⚠️ Saisis le nom du fichier à enregistrer (extension .js obligatoire).", invalidUrlOrCode:"⚠️ Impossible de récupérer le code de la commande.", alreadExist:"⚠️ Ce fichier existe déjà. Réagis à ce message pour confirmer son remplacement.", installed:"✅ Commande « %1 » installée. Fichier enregistré dans %2.", installedError:"❌ Échec de l'installation de « %1 » :\n%2 : %3", missingFile:"⚠️ Fichier de commande « %1 » introuvable.", invalidFileName:"⚠️ Nom de fichier invalide.", unloadedFile:"✅ Commande « %1 » déchargée." },
-  count: { count:"Nombre de messages des membres :", endMessage:"Les membres absents de la liste n'ont envoyé aucun message.", page:"Page [%1/%2]", reply:"Réponds à ce message avec le numéro de la page à afficher.", result:"%1 est classé %2 avec %3 message(s).", yourResult:"Tu es classé %1 et tu as envoyé %2 message(s) dans ce groupe.", invalidPage:"Numéro de page invalide." }
+  count: { count:"Nombre de messages des membres :", endMessage:"Les membres absents de la liste n'ont envoyé aucun message.", page:"Page [%1/%2]", reply:"Réponds à ce message avec le numéro de la page à afficher.", result:"%1 est classé %2 avec %3 message(s).", yourResult:"Tu es classé %1 et tu as envoyé %2 message(s) dans ce groupe.", invalidPage:"Numéro de page invalide." },
+
+  "antichangeinfobox": {
+    "antiChangeAvatarOn": "La protection contre le changement de photo du groupe est activée.",
+    "antiChangeAvatarOff": "La protection contre le changement de photo du groupe est désactivée.",
+    "missingAvt": "Aucune photo de groupe n'a été définie.",
+    "antiChangeNameOn": "La protection contre le changement de nom du groupe est activée.",
+    "antiChangeNameOff": "La protection contre le changement de nom du groupe est désactivée.",
+    "antiChangeThemeOn": "La protection contre le changement de thème du groupe est activée.",
+    "antiChangeThemeOff": "La protection contre le changement de thème du groupe est désactivée.",
+    "antiChangeEmojiOn": "La protection contre le changement d'émoji du groupe est activée.",
+    "antiChangeEmojiOff": "La protection contre le changement d'émoji du groupe est désactivée.",
+    "antiChangeAvatarAlreadyOn": "La protection contre le changement de photo est déjà activée.",
+    "antiChangeNameAlreadyOn": "La protection contre le changement de nom est déjà activée.",
+    "antiChangeThemeAlreadyOn": "La protection contre le changement de thème est déjà activée.",
+    "antiChangeEmojiAlreadyOn": "La protection contre le changement d'émoji est déjà activée."
+  },
+  "customrankcard": {
+    "invalidImage": "URL d'image invalide. Utilise un lien direct vers une image JPG, JPEG, PNG ou GIF.",
+    "invalidAttachment": "Pièce jointe invalide. Choisis un fichier image.",
+    "invalidColor": "Code couleur invalide. Utilise un code hexadécimal à 6 chiffres ou une couleur RGBA.",
+    "notSupportImage": "Les URL d'image ne sont pas prises en charge avec l'option « %1 ».",
+    "success": "Tes modifications ont été enregistrées. Voici un aperçu.",
+    "reseted": "Tous les paramètres ont été réinitialisés.",
+    "invalidAlpha": "Choisis un nombre compris entre 0 et 1."
+  },
+  "dhbc": {
+    "reply": "Réponds à ce message avec ta réponse.\\n%1",
+    "isSong": "Il s'agit du titre d'une chanson de l'artiste %1.",
+    "notPlayer": "⚠️ Tu ne participes pas à cette question.",
+    "correct": "🎉 Bonne réponse ! Tu as reçu %1$.",
+    "wrong": "⚠️ Ta réponse est incorrecte."
+  },
+  "eval": {
+    "error": "❌ Une erreur est survenue :"
+  },
+  "event": {
+    "missingFileName": "⚠️ Saisis le nom du script d'événement à recharger.",
+    "loaded": "✅ Le script d'événement « %1 » a été chargé.",
+    "loadedError": "❌ Échec du chargement du script d'événement « %1 » :\\n%2 : %3",
+    "loadedSuccess": "✅ Le script d'événement « %1 » a été chargé.",
+    "loadedFail": "❌ Échec du chargement du script d'événement « %1 » :\\n%2",
+    "missingCommandNameUnload": "⚠️ Saisis le nom du script d'événement à décharger.",
+    "unloaded": "✅ Le script d'événement « %1 » a été déchargé.",
+    "unloadedError": "❌ Échec du déchargement du script d'événement « %1 » :\\n%2 : %3",
+    "missingUrlCodeOrFileName": "⚠️ Saisis l'URL ou le code ainsi que le nom du fichier d'événement.",
+    "missingUrlOrCode": "⚠️ Saisis l'URL ou le code du fichier d'événement.",
+    "missingFileNameInstall": "⚠️ Saisis le nom du fichier à enregistrer (extension .js obligatoire).",
+    "invalidUrlOrCode": "⚠️ Impossible de récupérer le code de l'événement.",
+    "alreadExist": "⚠️ Ce fichier existe déjà. Réagis à ce message pour confirmer son remplacement.",
+    "installed": "✅ Script d'événement « %1 » installé dans %2.",
+    "installedError": "❌ Échec de l'installation du script d'événement « %1 » :\\n%2 : %3",
+    "missingFile": "⚠️ Fichier « %1 » introuvable.",
+    "invalidFileName": "⚠️ Nom de fichier invalide.",
+    "unloadedFile": "✅ Script d'événement « %1 » déchargé."
+  },
+  "filteruser": {
+    "needAdmin": "⚠️ Ajoute le bot comme administrateur du groupe pour utiliser cette commande.",
+    "confirm": "⚠️ Veux-tu vraiment supprimer les membres ayant envoyé moins de %1 messages ?\\nRéagis à ce message pour confirmer.",
+    "kickByBlock": "✅ %1 compte(s) verrouillé(s) supprimé(s) du groupe.",
+    "kickByMsg": "✅ %1 membre(s) ayant envoyé moins de %2 messages supprimé(s).",
+    "kickError": "❌ Une erreur est survenue. Impossible d'exclure %1 membre(s) :\\n%2",
+    "noBlock": "✅ Aucun compte verrouillé n'a été trouvé parmi les membres.",
+    "noMsg": "✅ Aucun membre n'a envoyé moins de %1 message(s)."
+  },
+  "getfbstate": {
+    "success": "Le fichier de session a été envoyé en message privé. Vérifie la conversation avec le bot."
+  },
+  "setavt": {
+    "cannotGetImage": "❌ Impossible de récupérer l'URL de l'image.",
+    "invalidImageFormat": "❌ Format d'image invalide.",
+    "changedAvatar": "✅ La photo de profil du bot a été modifiée."
+  },
+  "setlang": {
+    "setLangForAll": "Langue par défaut définie pour toutes les conversations : %1",
+    "setLangForCurrent": "Langue par défaut définie pour cette conversation : %1",
+    "noPermission": "Seul l'administrateur du bot peut utiliser cette commande."
+  },
+  "setleave": {
+    "missingContent": "Saisis le contenu du message de départ.",
+    "edited": "Le message de départ du groupe a été modifié :\\n%1",
+    "reseted": "Le message de départ a été réinitialisé.",
+    "noFile": "Aucun fichier joint au message de départ à réinitialiser.",
+    "resetedFile": "Les pièces jointes du message de départ ont été réinitialisées.",
+    "missingFile": "Réponds à ce message avec une image, une vidéo ou un fichier audio.",
+    "addedFile": "%1 pièce(s) jointe(s) ajoutée(s) au message de départ."
+  },
+  "setname": {
+    "error": "Une erreur est survenue. Désactive éventuellement le lien d'invitation du groupe, puis réessaie."
+  },
+  "setrole": {
+    "noEditedCommand": "✅ Aucune commande n'a été personnalisée dans ce groupe.",
+    "editedCommand": "⚠️ Commandes personnalisées dans ce groupe :\\n",
+    "noPermission": "❗ Seuls les administrateurs peuvent utiliser cette commande.",
+    "commandNotFound": "Commande « %1 » introuvable.",
+    "noChangeRole": "❗ Impossible de modifier le niveau d'accès de la commande « %1 ».",
+    "resetRole": "Le niveau d'accès de la commande « %1 » a été réinitialisé.",
+    "changedRole": "Le niveau d'accès de la commande « %1 » est maintenant %2."
+  },
+  "setwelcome": {
+    "missingContent": "Saisis le contenu du message de bienvenue.",
+    "edited": "Le message de bienvenue du groupe a été modifié : %1",
+    "reseted": "Le message de bienvenue a été réinitialisé.",
+    "noFile": "Aucune pièce jointe à supprimer.",
+    "resetedFile": "Les pièces jointes du message de bienvenue ont été réinitialisées.",
+    "missingFile": "Réponds à ce message avec une image, une vidéo ou un fichier audio.",
+    "addedFile": "%1 pièce(s) jointe(s) ajoutée(s) au message de bienvenue du groupe."
+  },
+  "shortcut": {
+    "missingContent": "Saisis le contenu du message.",
+    "shortcutExists": "Le raccourci « %1 » existe déjà. Réagis à ce message pour remplacer son contenu.",
+    "shortcutExistsByOther": "Le raccourci « %1 » a déjà été créé par un autre membre. Choisis un autre mot-clé.",
+    "added": "Raccourci ajouté : %1 → %2",
+    "addedAttachment": " avec %1 pièce(s) jointe(s)",
+    "missingKey": "Saisis le mot-clé du raccourci à supprimer.",
+    "notFound": "Aucun raccourci correspondant au mot-clé « %1 » n'a été trouvé dans ce groupe.",
+    "onlyAdmin": "Seuls les administrateurs peuvent supprimer les raccourcis des autres membres.",
+    "deleted": "Raccourci « %1 » supprimé.",
+    "empty": "Aucun raccourci n'a été créé dans ce groupe.",
+    "message": "Message",
+    "attachment": "Pièce jointe",
+    "list": "Liste de tes raccourcis",
+    "onlyAdminRemoveAll": "Seuls les administrateurs peuvent supprimer tous les raccourcis du groupe.",
+    "confirmRemoveAll": "Veux-tu vraiment supprimer tous les raccourcis de ce groupe ? Réagis à ce message pour confirmer.",
+    "removedAll": "Tous les raccourcis du groupe ont été supprimés."
+  },
+  "simsimi": {
+    "turnedOn": "Simsimi a été activé avec succès !",
+    "turnedOff": "Simsimi a été désactivé avec succès !",
+    "chatting": "Discussion avec Simsimi en cours…",
+    "error": "Simsimi est occupé. Réessaie plus tard."
+  },
+  "sorthelp": {
+    "savedName": "La liste d'aide est maintenant triée par nom.",
+    "savedCategory": "La liste d'aide est maintenant triée par catégorie."
+  },
+  "thread": {
+    "noPermission": "Tu n'as pas l'autorisation d'utiliser cette fonction.",
+    "found": "🔎 %1 groupe(s) correspondant au mot-clé « %3 » trouvé(s) dans les données du bot :\\n%3",
+    "notFound": "❌ Aucun groupe correspondant au mot-clé « %1 » n'a été trouvé dans les données du bot.",
+    "hasBanned": "Le groupe [%1 | %2] a déjà été banni :\\n» Motif : %3\\n» Date : %4",
+    "banned": "Le groupe [%1 | %2] a été banni du bot.\\n» Motif : %3\\n» Date : %4",
+    "notBanned": "Le groupe [%1 | %2] n'est pas banni du bot.",
+    "unbanned": "Le groupe [%1 | %2] a été débanni du bot.",
+    "missingReason": "Le motif du bannissement ne peut pas être vide.",
+    "info": "» Identifiant du groupe : %1\\n» Nom : %2\\n» Date d'enregistrement : %3\\n» Nombre total de membres : %4\\n» Hommes : %5\\n» Femmes : %6\\n» Nombre total de messages : %7%8"
+  },
+  "tik": {
+    "invalidUrl": "Saisis une URL TikTok valide.",
+    "downloadingVideo": "Téléchargement de la vidéo : %1…",
+    "downloadedSlide": "Diaporama téléchargé : %1\\n%2",
+    "downloadedVideo": "Vidéo téléchargée : %1\\nLien de téléchargement : %2",
+    "downloadingAudio": "Téléchargement de l'audio : %1…",
+    "downloadedAudio": "Audio téléchargé : %1"
+  },
+  "uid": {
+    "syntaxError": "Mentionne la personne dont tu veux afficher l'identifiant, ou laisse vide pour afficher le tien."
+  },
+  "unsend": {
+    "syntaxError": "Réponds au message que tu souhaites retirer."
+  },
+  "user": {
+    "noUserFound": "❌ Aucun utilisateur correspondant au mot-clé « %1 » n'a été trouvé dans les données du bot.",
+    "userFound": "🔎 %1 utilisateur(s) correspondant au mot-clé « %2 » trouvé(s) :\\n%3",
+    "uidRequired": "L'identifiant de l'utilisateur à bannir est obligatoire. Saisis son identifiant, mentionne-le ou réponds à l'un de ses messages avec user ban <identifiant> <motif>.",
+    "reasonRequired": "Le motif du bannissement est obligatoire. Saisis un identifiant, mentionne l'utilisateur ou réponds à son message avec user ban <identifiant> <motif>.",
+    "userHasBanned": "L'utilisateur [%1 | %2] a déjà été banni :\\n» Motif : %3\\n» Date : %4",
+    "userBanned": "L'utilisateur [%1 | %2] a été banni.\\n» Motif : %3\\n» Date : %4",
+    "uidRequiredUnban": "L'identifiant de l'utilisateur à débannir est obligatoire.",
+    "userNotBanned": "L'utilisateur [%1 | %2] n'est pas banni.",
+    "userUnbanned": "L'utilisateur [%1 | %2] a été débanni."
+  },
+  "videofb": {
+    "missingUrl": "Saisis l'URL publique de la vidéo ou de la story Facebook à télécharger.",
+    "error": "Une erreur est survenue pendant le téléchargement de la vidéo.",
+    "downloading": "Téléchargement de ta vidéo en cours…",
+    "tooLarge": "Impossible de télécharger cette vidéo : sa taille dépasse 83 Mo."
+  },
+  "warn": {
+    "list": "Liste des membres ayant reçu un avertissement :\\n%1\\n\\nPour afficher les détails, utilise « %2warn info [@mention | identifiant] ».",
+    "listBan": "Liste des membres ayant reçu trois avertissements et ayant été bannis du groupe :\\n%1",
+    "listEmpty": "Aucun membre de ce groupe n'a reçu d'avertissement.",
+    "listBanEmpty": "Aucun membre n'est banni de ce groupe.",
+    "invalidUid": "Saisis un identifiant valide pour consulter les informations de cet utilisateur.",
+    "noData": "Aucune donnée.",
+    "noPermission": "❌ Seuls les administrateurs du groupe peuvent débannir un membre.",
+    "invalidUid2": "⚠️ Saisis un identifiant valide pour débannir cet utilisateur.",
+    "notBanned": "⚠️ L'utilisateur %1 n'a pas été banni de ce groupe.",
+    "unbanSuccess": "✅ Le membre [%1 | %2] a été débanni. Il peut de nouveau rejoindre le groupe.",
+    "noPermission2": "❌ Seuls les administrateurs du groupe peuvent retirer les avertissements.",
+    "invalidUid3": "⚠️ Saisis un identifiant ou mentionne la personne dont tu veux retirer l'avertissement.",
+    "noData2": "⚠️ Aucune donnée d'avertissement pour l'utilisateur %1.",
+    "notEnoughWarn": "❌ L'utilisateur %1 ne possède que %2 avertissement(s).",
+    "unwarnSuccess": "✅ L'avertissement n°%1 a été retiré au membre [%2 | %3].",
+    "noPermission3": "❌ Seuls les administrateurs du groupe peuvent réinitialiser les avertissements.",
+    "resetWarnSuccess": "✅ Les données d'avertissement ont été réinitialisées.",
+    "noPermission4": "❌ Seuls les administrateurs du groupe peuvent avertir les membres.",
+    "invalidUid4": "⚠️ Mentionne la personne à avertir ou réponds à l'un de ses messages.",
+    "warnSuccess": "⚠️ Membre averti (%1 fois) %2\\n- Identifiant : %3\\n- Motif : %4\\n- Date : %5\\nCe membre a reçu trois avertissements et a été banni. Pour le débannir, utilise « %6warn unban <identifiant> ».",
+    "noPermission5": "⚠️ Le bot doit être administrateur pour exclure les membres bannis.",
+    "warnSuccess2": "⚠️ Membre averti (%1 fois) %2\\n- Identifiant : %3\\n- Motif : %4\\n- Date : %5\\nEncore %6 infraction(s) et ce membre sera banni du groupe.",
+    "hasBanned": "⚠️ Les membres suivants ont déjà reçu trois avertissements et ont été bannis :\\n%1",
+    "failedKick": "⚠️ Une erreur est survenue lors de l'exclusion des membres suivants :\\n%1"
+  },
+  "weather": {
+    "syntaxError": "Saisis une ville ou une localité.",
+    "notFound": "Localité introuvable : %1",
+    "error": "Une erreur est survenue : %1",
+    "today": "Météo du jour :\\n%1\\n🌡 Température minimale et maximale : %2 °C – %3 °C\\n🌡 Ressenti : %4 °C – %5 °C\\n🌅 Lever du soleil : %6\\n🌄 Coucher du soleil : %7\\n🌃 Lever de la lune : %8\\n🏙️ Coucher de la lune : %9\\n🌞 Jour : %10\\n🌙 Nuit : %11"
+  },
+  "ytb": {
+    "error": "Une erreur est survenue : %1",
+    "noResult": "Aucun résultat ne correspond au mot-clé « %1 ».",
+    "choose": "%1Réponds à ce message avec le numéro de ton choix, ou envoie un autre contenu pour annuler.",
+    "downloading": "Téléchargement de la vidéo %1…",
+    "noVideo": "Désolé, aucune vidéo de moins de 83 Mo n'a été trouvée.",
+    "downloadingAudio": "Téléchargement de l'audio %1…",
+    "noAudio": "Désolé, aucun fichier audio de moins de 26 Mo n'a été trouvé.",
+    "info": "💠 Titre : %1\\n🏪 Chaîne : %2\\n👨‍👩‍👧‍👦 Abonnés : %3\\n⏱ Durée : %4\\n👀 Vues : %5\\n👍 Mentions J'aime : %6\\n🆙 Date de publication : %7\\n🔠 Identifiant : %8\\n🔗 Lien : %9",
+    "listChapter": "\\n📖 Liste des chapitres : %1\\n"
+  }
+
 };
 
 for (const [name, values] of Object.entries(translations)) {
   if (!commands[name]) continue;
   if (values.description) commands[name].description = values.description;
   if (values.guide) commands[name].guide = values.guide;
-  if (responseTranslations[name]) commands[name].text = { ...(commands[name].text || {}), ...responseTranslations[name] };
+}
+for (const [name, values] of Object.entries(responseTranslations)) {
+  if (!commands[name]) continue;
+  commands[name].text = { ...(commands[name].text || {}), ...values };
 }
 module.exports = commands;
