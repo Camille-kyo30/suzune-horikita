@@ -98,7 +98,6 @@ module.exports = {
 			invalidFileName: "⚠️ | Nom de fichier invalide.",
 			unloadedFile: "✅ | La commande « %1 » a été déchargée."
 		}
-		}
 	},
 
 	onStart: async ({ args, message, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, commandName, event, getLang }) => {
