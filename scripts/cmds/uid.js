@@ -1,6 +1,13 @@
 const { findUid } = global.utils;
 const regExCheckURL = /^(http|https):\/\/[^ "]+$/;
 
+function dossier(name, quote) {
+	return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // 𝐃𝐎𝐒𝐒𝐈𝐄𝐑 ]───┐\\n` +
+		`│ 👤 Agent : ${name}\\n` +
+		`│ 📝 Note  : « ${quote} »\\n` +
+		`└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
+}
+
 module.exports = {
 	config: {
 		name: "uid",
