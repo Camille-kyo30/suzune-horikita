@@ -14,13 +14,16 @@ module.exports = {
     role: 2, // Set the required role (e.g., admin)
     shortDescription: {
       en: 'Enable or disable auto restart',
+      fr: 'Activer ou désactiver le redémarrage automatique',
     },
     longDescription: {
       en: 'Enable or disable auto restart every 10 minutes',
+      fr: 'Activer ou désactiver le redémarrage automatique toutes les 10 minutes',
     },
     category: 'admin',
     guide: {
       en: '{p}autorestart on / off',
+      fr: '{p}autorestart on / off',
     },
   },
 
@@ -67,7 +70,7 @@ function restartBot(api, threadID) {
   const { exec } = require('child_process');
   exec(restartCommand, (error, stdout, stderr) => {
     if (error) {
-      console.error(`Error restarting bot: ${error}`);
+      console.error(`Erreur lors du redémarrage du bot : ${error}`);
       api.sendMessage(`Error restarting bot: ${error}`, threadID);
     }
   });

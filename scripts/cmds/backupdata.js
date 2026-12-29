@@ -8,17 +8,20 @@ module.exports = {
 		countDown: 5,
 		role: 2,
 		description: {
-			en: "Backup data of bot (threads, users, dashboard, globalData)"
+			en: "Backup data of bot (threads, users, dashboard, globalData)",
+      fr: "Sauvegarder les données du bot (groupes, utilisateurs, tableau de bord et données globales)"
 		},
 		category: "owner",
 		guide: {
-			en: "{pn}"
+			en: "{pn}",
+      fr: "{pn}"
 		}
 	},
 
 	langs: {
 		en: {
-			backedUp: "Bot data has been backed up to the scripts/cmds/tmp folder"
+			backedUp: "Bot data has been backed up to the scripts/cmds/tmp folder",
+      fr: "Les données du bot ont été sauvegardées dans le dossier scripts/cmds/tmp."
 		}
 	},
 

@@ -3,8 +3,8 @@ config: {
 name: "autoseen",
 author: "Aminul Sardar",
 role: 0,
-shortDescription: "Text to image",
-guide: "{pn} <query>",
+shortDescription: { en: "Text to image", fr: "Générer une image à partir d’une description" },
+guide: { en: "{pn} <query>", fr: "{pn} <description>" },
 category: "midjorney"
 },
 onStart: async function ({ message, args }) {

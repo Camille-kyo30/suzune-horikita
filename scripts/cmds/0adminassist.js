@@ -10,7 +10,8 @@ module.exports = {
     role: 0,
     shortDescription: {
       vi: "Thêm, xóa, sửa quyền admin",
-      en: "Add, remove, edit admin role"
+      en: "Add, remove, edit admin role",
+      fr: "Ajouter, retirer ou modifier les droits d’administration"
     },
     longDescription: {
       vi: "Thêm, xóa, sửa quyền admin",
@@ -19,7 +20,8 @@ module.exports = {
     category: "box chat",
     guide: {
       vi: '   {pn} [add | -a]: Thêm quyền admin cho người dùng',
-      en: '   {pn} [add | -a]: Add admin role for user'
+      en: '   {pn} [add | -a]: Add admin role for user',
+      fr: '   {pn} [add | -a] : accorder les droits d’administration au compte configuré'
     }
   },
 
