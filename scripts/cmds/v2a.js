@@ -4,19 +4,21 @@ module.exports = {
   config: {
     name: "v2a",
     aliases: ["video2audio"],
-    description: "Play rock paper scissors game with the bot",
+    description: { en: "Convert a video reply to audio", fr: "Convertir une vidéo en fichier audio" },
     version: "1.2",
     author: "Aminul Sardar",
     countDown: 60,
    longDescription: {
 			vi: "tạo avatar anime",
-			en: "Reply to a video"
+			en: "Reply to a video",
+			fr: "Répondre à une vidéo pour en extraire l’audio"
      },
     //shortDescription: "Create FB Banner",
     
     category: "image",
     guide: {
-      en: "{p}{n}"
+      en: "{p}{n}",
+      fr: "{p}{n}"
     }
   
   },
@@ -26,7 +28,7 @@ module.exports = {
       const fs = require("fs-extra");
 
       if (!event.messageReply || !event.messageReply.attachments || event.messageReply.attachments.length === 0) {
-        api.sendMessage("Please reply to a video message to convert it to audio.", event.threadID, event.messageID);
+        api.sendMessage("Réponds à un message contenant une vidéo pour la convertir en audio.", event.threadID, event.messageID);
         return;
       }
 
