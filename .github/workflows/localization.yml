@@ -1,0 +1,23 @@
+name: Vérification des traductions
+
+on:
+  push:
+    branches: [suzune-francais]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  localization-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier la syntaxe et les traductions
+        run: node scripts/test-localization.js

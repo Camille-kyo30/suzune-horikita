@@ -59,7 +59,8 @@
     "lint": "echo 'No lint errors'",
     "start": "node index.js",
     "dev": "node index.js",
-    "prod": "node index.js"
+    "prod": "node index.js",
+    "test": "node scripts/test-localization.js"
   },
   "author": "TeamBan",
   "license": "MIT",

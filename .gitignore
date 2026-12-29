@@ -1,1 +1,13 @@
 node_modules
+
+# Fichiers privés et secrets
+.env
+.env.*
+!.env.example
+account.txt
+appstate.json
+fbstate.json
+fbstate*.json
+*.session
+*.token
+secrets.json
