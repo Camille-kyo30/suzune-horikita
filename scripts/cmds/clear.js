@@ -17,13 +17,14 @@ module.exports = {
     category: "boxchat",
     guide: {
       en: "{p}{n} [number]",
+      fr: "{p}{n} [nombre] : supprimer les derniers messages envoyés par le bot.",
       fr: "{p}{n} [nombre]"
     }
   },
   onStart: async function ({ api, event, args }) {
     const threadID = event.threadID;
     
-    // Default to 50 messages if no argument is provided
+    // Par défaut, le bot vérifie les 50 derniers messages
     const numMessages = args[0] ? parseInt(args[0]) : 50;
 
     const unsendBotMessages = async () => {
@@ -36,7 +37,7 @@ module.exports = {
           await api.unsendMessage(message.messageID);
         }
       } catch (error) {
-        console.error("Error occurred while unsending messages:", error);
+        console.error("Erreur lors de la suppression des messages envoyés :", error);
       }
     };
 

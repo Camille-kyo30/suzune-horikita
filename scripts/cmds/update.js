@@ -50,14 +50,24 @@ module.exports = {
 			updateComplete: "✅ | Update complete, do you want to restart the chatbot now (reply with \"yes\" or \"y\" to confirm)?",
 			updateTooFast: "⭕ Because the latest update was released %1 minutes %2 seconds ago, you can't update now. Please try again after %3 minutes %4 seconds to avoid errors.",
 			botWillRestart: "🔄 | The bot will restart now!"
-		}
+		},
+        fr: {
+            noUpdates: "✅ | Tu utilises déjà la dernière version de GoatBot V2 (v%1).",
+            updatePrompt: "💫 | Version actuelle : %1. Une nouvelle version (%2) est disponible. Veux-tu mettre le bot à jour ?\n\n⬆️ | Fichiers qui seront mis à jour :\n%3%4\n\nℹ️ | Consulte les détails sur https://github.com/ntkhang03/Goat-Bot-V2/commits/main\n💡 | Réagis à ce message pour confirmer.",
+            fileWillDelete: "\n🗑️ | Fichiers ou dossiers qui seront supprimés :\n%1",
+            andMore: " …et %1 autre(s) fichier(s)",
+            updateConfirmed: "🚀 | Confirmation reçue, mise à jour en cours…",
+            updateComplete: "✅ | Mise à jour terminée. Veux-tu redémarrer le bot maintenant ? Réponds « yes » ou « y » pour confirmer.",
+            updateTooFast: "⭕ La dernière mise à jour date de %1 min %2 s. Réessaie dans %3 min %4 s pour éviter une erreur.",
+            botWillRestart: "🔄 | Le bot va redémarrer maintenant !"
+        }
 	},
 
 	onLoad: async function ({ api }) {
 		if (fs.existsSync(dirBootLogTemp)) {
 			const threadID = fs.readFileSync(dirBootLogTemp, "utf-8");
 			fs.removeSync(dirBootLogTemp);
-			api.sendMessage("The chatbot has been restarted.", threadID);
+			api.sendMessage("Le bot a redémarré.", threadID);
 		}
 	},
 

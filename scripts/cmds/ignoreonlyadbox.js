@@ -16,9 +16,10 @@ module.exports = {
 			vi: "   {pn} add <commandName>: Thêm lệnh vào danh sách bỏ qua"
 				+ "\n   {pn} del <commandName>: Xóa lệnh khỏi danh sách bỏ qua"
 				+ "\n   {pn} list: Xem danh sách lệnh bỏ qua",
-			en: "   {pn} add <commandName>: Add command to ignore list"
-				+ "\n   {pn} del <commandName>: Remove command from ignore list"
-				+ "\n   {pn} list: View ignore list"
+			en: "   {pn} add <commandName>: Add command to ignore list",
+			fr: "   {pn} add <commande> : autoriser une commande malgré le mode réservé aux administrateurs"
+				+ "\n   {pn} del <commande> : retirer une commande de la liste"
+				+ "\n   {pn} list : afficher la liste des commandes autorisées"
 		}
 	},
 
@@ -42,6 +43,17 @@ module.exports = {
 			commandNotInList: "❌ Command \"%1\" not in ignore list",
 			commandDeleted: "✅ Removed command \"%1\" from ignore list",
 			ignoreList: "📑 Ignore list in your group:\n%1"
+		}
+		,
+		fr: {
+			missingCommandNameToAdd: "⚠️ Saisis le nom de la commande à autoriser dans ce groupe.",
+			missingCommandNameToDelete: "⚠️ Saisis le nom de la commande à retirer de la liste.",
+			commandNotFound: "❌ La commande « %1 » est introuvable.",
+			commandAlreadyInList: "❌ La commande « %1 » figure déjà dans la liste.",
+			commandAdded: "✅ La commande « %1 » est autorisée dans ce groupe.",
+			commandNotInList: "❌ La commande « %1 » ne figure pas dans la liste.",
+			commandDeleted: "✅ La commande « %1 » a été retirée de la liste.",
+			ignoreList: "📑 Commandes autorisées dans ce groupe :\\n%1"
 		}
 	},
 

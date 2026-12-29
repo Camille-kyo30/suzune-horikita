@@ -16,7 +16,8 @@ module.exports = {
     },
     category: "owner",
     guide: {
-      en: "{p}{n} "
+      en: "{p}{n} ",
+      fr: "{p}{n} : afficher les groupes auxquels le bot est connecté\n{p}{n} leave <numéro> : faire quitter au bot le groupe correspondant\n{p}{n} leave all : faire quitter au bot tous les groupes"
     }
   },
   onStart: async function ({ api, event, args }) {
@@ -28,21 +29,21 @@ module.exports = {
 
         for (const group of filteredList) {
           await api.removeUserFromGroup(api.getCurrentUserID(), group.threadID);
-          await api.sendMessage(`Bot has been removed from the group: ${group.threadName}`, event.threadID);
+          await api.sendMessage(`Le bot a quitté le groupe : ${group.threadName}`, event.threadID);
         }
 
-        await api.sendMessage('Bot has left all group chats.', event.threadID);
+        await api.sendMessage('Le bot a quitté tous les groupes.', event.threadID);
       } else {
         const groupList = await api.getThreadList(100, null, ['INBOX']);
         const filteredList = groupList.filter(group => group.threadName !== null);
 
         if (filteredList.length === 0) {
-          await api.sendMessage('No group chats found.', event.threadID);
+          await api.sendMessage('Aucune conversation de groupe trouvée.', event.threadID);
         } else {
           const formattedList = filteredList.map((group, index) =>
-            `│${index + 1}. ${group.threadName}\n│𝐓𝐈𝐃: ${group.threadID}`
+            `│${index + 1}. ${group.threadName}\n│Identifiant du groupe : ${group.threadID}`
           );
-          const message = `╭─╮\n│𝐋𝐢𝐬𝐭 𝐨𝐟 𝐠𝐫𝐨𝐮𝐩 𝐜𝐡𝐚𝐭𝐬:\n${formattedList.map(line => `${line}`).join("\n")}\n╰───────────ꔪ`;
+          const message = `╭─╮\n│𝐋𝐈𝐒𝐓𝐄 𝐃𝐄𝐒 𝐆𝐑𝐎𝐔𝐏𝐄𝐒:\n${formattedList.map(line => `${line}`).join("\n")}\n╰───────────ꔪ`;
           await api.sendMessage(message, event.threadID);
 
           if (args[0] === "leave") {
@@ -55,7 +56,7 @@ module.exports = {
                 await api.removeUserFromGroup(api.getCurrentUserID(), groupToRemove.threadID);
                 await api.sendMessage(`Bot has been removed from the group: ${groupToRemove.threadName}`, event.threadID);
               } else {
-                await api.sendMessage('Invalid group number. Please provide a valid group number.', event.threadID);
+                await api.sendMessage('Numéro de groupe invalide. Saisis un numéro valide.', event.threadID);
               }
             } else if (event.senderID === 'BOT_OWNER_USER_ID') {
               // Check if the command is from the bot owner to leave a group
@@ -73,7 +74,7 @@ module.exports = {
         }
       }
     } catch (error) {
-      console.error("Error listing or removing group chats", error);
+      console.error("Erreur lors de l’affichage ou du retrait des groupes", error);
     }
   },
 };

@@ -40,6 +40,17 @@ module.exports = {
 			successUser: "✅ Successfully synchronized user data from json to sqlite!",
 			successDashboard: "✅ Successfully synchronized dashboard data from json to sqlite!",
 			successGlobal: "✅ Successfully synchronized global data from json to sqlite!"
+		},
+		fr: {
+			invalidDatabase: "❌ Configure SQLite comme base de données, puis redémarre le bot pour utiliser cette commande.",
+			missingFile: "❌ Le fichier de données %1 est absent du dossier database/data.",
+			formatInvalid: "❌ Le format des données est invalide.",
+			error: "❌ Une erreur est survenue :\\n%1 : %2",
+			successThread: "✅ Les données des groupes ont été synchronisées de JSON vers SQLite.",
+			successUser: "✅ Les données des utilisateurs ont été synchronisées de JSON vers SQLite.",
+			successDashboard: "✅ Les données du tableau de bord ont été synchronisées de JSON vers SQLite.",
+			successGlobal: "✅ Les données globales ont été synchronisées de JSON vers SQLite."
+		}
 		}
 	},
 

@@ -8,11 +8,13 @@ module.exports = {
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "Turn on/off anti change info box"
+			en: "Turn on/off anti change info box",
+			fr: "Activer ou désactiver la protection contre les changements des informations du groupe"
 		},
 		category: "box chat",
 		guide: {
-			en: "   {pn} avt [on | off]: anti change avatar box chat\n   {pn} name [on | off]: anti change name box chat\n   {pn} nickname [on | off]: anti change nickname in box chat\n   {pn} theme [on | off]: anti change theme box chat\n   {pn} emoji [on | off]: anti change emoji box chat"
+			en: "   {pn} avt [on | off]: anti change avatar box chat\n   {pn} name [on | off]: anti change name box chat\n   {pn} nickname [on | off]: anti change nickname in box chat\n   {pn} theme [on | off]: anti change theme box chat\n   {pn} emoji [on | off]: anti change emoji box chat",
+			fr: "   {pn} avt [on | off] : protéger la photo du groupe\n   {pn} name [on | off] : protéger le nom du groupe\n   {pn} nickname [on | off] : protéger les surnoms des membres\n   {pn} theme [on | off] : protéger le thème du groupe\n   {pn} emoji [on | off] : protéger l’emoji du groupe"
 		}
 	},
 
@@ -35,6 +37,25 @@ module.exports = {
 			antiChangeNicknameAlreadyOn: "This chat currently has anti change nickname enabled",
 			antiChangeThemeAlreadyOn: "This chat currently has anti change theme enabled",
 			antiChangeEmojiAlreadyOn: "This chat currently has anti change emoji enabled"
+		},
+		fr: {
+		  "antiChangeAvatarOn": "Protection de la photo du groupe activée.",
+		  "antiChangeAvatarOff": "Protection de la photo du groupe désactivée.",
+		  "missingAvt": "Aucune photo n’a été définie pour ce groupe.",
+		  "antiChangeNameOn": "Protection du nom du groupe activée.",
+		  "antiChangeNameOff": "Protection du nom du groupe désactivée.",
+		  "antiChangeNicknameOn": "Protection des surnoms activée.",
+		  "antiChangeNicknameOff": "Protection des surnoms désactivée.",
+		  "antiChangeThemeOn": "Protection du thème activée.",
+		  "antiChangeThemeOff": "Protection du thème désactivée.",
+		  "antiChangeEmojiOn": "Protection de l’emoji activée.",
+		  "antiChangeEmojiOff": "Protection de l’emoji désactivée.",
+		  "antiChangeAvatarAlreadyOn": "La protection de la photo du groupe est déjà activée.",
+		  "antiChangeAvatarAlreadyOnButMissingAvt": "La protection de la photo est activée, mais aucune photo n’est enregistrée.",
+		  "antiChangeNameAlreadyOn": "La protection du nom du groupe est déjà activée.",
+		  "antiChangeNicknameAlreadyOn": "La protection des surnoms est déjà activée.",
+		  "antiChangeThemeAlreadyOn": "La protection du thème est déjà activée.",
+		  "antiChangeEmojiAlreadyOn": "La protection de l’emoji est déjà activée."
 		}
 	},
 

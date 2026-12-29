@@ -9,7 +9,8 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Quản lý người dùng trong hệ thống bot",
-			en: "Manage users in bot system"
+			en: "Manage users in bot system",
+            fr: "Gérer les utilisateurs du bot"
 		},
 		category: "owner",
 		guide: {
@@ -22,7 +23,8 @@ module.exports = {
 				+ "\n"
 				+ "\n   {pn} [ban | -b] [<uid> | @tag | reply message] <reason>: to ban user with id <uid> or tagged user or sender of message replied using bot"
 				+ "\n"
-				+ "\n   {pn} unban [<uid> | @tag | reply message]: to unban user using bot"
+				+ "\n   {pn} unban [<uid> | @tag | reply message]: to unban user using bot",
+            fr: "   {pn} find <nom> : rechercher un utilisateur dans les données du bot\n   {pn} ban <identifiant|@mention|réponse> <motif> : interdire à un utilisateur d’utiliser le bot\n   {pn} unban <identifiant|@mention|réponse> : réautoriser un utilisateur à utiliser le bot"
 		}
 	},
 
@@ -48,7 +50,18 @@ module.exports = {
 			uidRequiredUnban: "Uid of user to unban cannot be empty",
 			userNotBanned: "User with id [%1 | %2] is not banned",
 			userUnbanned: "User with id [%1 | %2] has been unbanned"
-		}
+		},
+        fr: {
+            noUserFound: "❌ Aucun utilisateur trouvé pour le nom : « %1 ».",
+            userFound: "🔎 %1 utilisateur(s) trouvé(s) pour « %2 » dans les données du bot :\n%3",
+            uidRequired: "L’identifiant de l’utilisateur à bannir est obligatoire. Saisis un identifiant, mentionne la personne ou réponds à son message.",
+            reasonRequired: "Le motif du bannissement est obligatoire.",
+            userHasBanned: "L’utilisateur [%1 | %2] est déjà banni.\n» Motif : %3\n» Date : %4",
+            userBanned: "L’utilisateur [%1 | %2] ne peut plus utiliser le bot.\n» Motif : %3\n» Date : %4",
+            uidRequiredUnban: "L’identifiant de l’utilisateur à débannir est obligatoire.",
+            userNotBanned: "L’utilisateur [%1 | %2] n’est pas banni.",
+            userUnbanned: "L’utilisateur [%1 | %2] peut de nouveau utiliser le bot."
+        }
 	},
 
 	onStart: async function ({ args, usersData, message, event, prefix, getLang }) {

@@ -29,7 +29,8 @@ module.exports = {
 				+ "\n   Example:"
 				+ "\n    {pn} hello -> vi"
 				+ "\n   {pn} -r [on | off]: Turn on or off the automatic translation mode when someone reacts to the message"
-				+ "\n   {pn} -r set <emoji>: Set the emoji to translate the message in your chat group"
+				+ "\n   {pn} -r set <emoji>: Set the emoji to translate the message in your chat group",
+            fr: "   {pn} <texte> : traduire le texte dans la langue du groupe ou la langue par défaut du bot\n   {pn} <texte> -> <ISO 639-1> : traduire vers une langue précise\n   Tu peux aussi répondre à un message pour le traduire.\n   Exemple : {pn} hello -> fr\n   {pn} -r on|off : activer ou désactiver la traduction automatique lors d’une réaction\n   {pn} -r set <emoji> : choisir l’emoji qui déclenche la traduction"
 		}
 	},
 
@@ -50,7 +51,15 @@ module.exports = {
 			turnOffTransWhenReaction: "✅ Turn off translate message when reaction",
 			inputEmoji: "🌀 Please react to this message to set that emoji as emoji to translate message",
 			emojiSet: "✅ Emoji to translate message is set to %1"
-		}
+		},
+        fr: {
+            translateTo: "🌐 Traduction de %1 vers %2",
+            invalidArgument: "❌ Syntaxe invalide. Choisis « on » ou « off ».",
+            turnOnTransWhenReaction: `✅ Traduction automatique activée. Réagis avec « ${defaultEmojiTranslate} » à un message pour le traduire. Les messages du bot ne sont pas pris en charge.`,
+            turnOffTransWhenReaction: "✅ Traduction automatique désactivée.",
+            inputEmoji: "🌀 Réagis à ce message avec l’emoji que tu souhaites utiliser pour lancer la traduction.",
+            emojiSet: "✅ L’emoji de traduction est maintenant %1."
+        }
 	},
 
 	onStart: async function ({ message, event, args, threadsData, getLang, commandName }) {

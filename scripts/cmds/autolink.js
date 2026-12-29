@@ -35,7 +35,7 @@ module.exports = {
       const data = res?.data?.data?.data;
       if (!data) {
         return api.sendMessage(
-          "❌ Video data পাওয়া যায়নি।",
+          "❌ Impossible de récupérer les informations de la vidéo.",
           threadID,
           messageID
         );
@@ -46,7 +46,7 @@ module.exports = {
 
       if (!videoURL) {
         return api.sendMessage(
-          "❌ Download link পাওয়া যায়নি।",
+          "❌ Aucun lien de téléchargement disponible.",
           threadID,
           messageID
         );
@@ -64,7 +64,7 @@ module.exports = {
         .on("close", () => {
           api.sendMessage(
             {
-              body: `🎬 𝗧𝗜𝗧𝗟𝗘:\n${title || "Unknown"}`,
+              body: `🎬 𝗧𝗜𝗧𝗥𝗘 :\n${title || "Unknown"}`,
               attachment: fs.createReadStream(filePath)
             },
             threadID,
@@ -76,7 +76,7 @@ module.exports = {
     } catch (err) {
       console.error("[AUTOLINK ERROR]", err);
       api.sendMessage(
-        "❌ Video download করতে সমস্যা হয়েছে।",
+        "❌ Une erreur est survenue pendant le téléchargement de la vidéo.",
         event.threadID,
         event.messageID
       );

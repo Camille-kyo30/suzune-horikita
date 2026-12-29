@@ -10,7 +10,8 @@ module.exports = {
 		role: 1,
 		description: {
 			vi: "Chỉnh sửa nội dung tin nhắn chào mừng thành viên mới tham gia vào nhóm chat của bạn",
-			en: "Edit welcome message content when new member join your group chat"
+			en: "Edit welcome message content when new member join your group chat",
+			fr: "Modifier le message de bienvenue envoyé aux nouveaux membres"
 		},
 		category: "custom",
 		guide: {
@@ -46,7 +47,10 @@ module.exports = {
 					+ "\n    {pn} file reset: delete file attachments",
 				attachment: {
 					[`${__dirname}/assets/guide/setwelcome/setwelcome_en_1.png`]: "https://i.ibb.co/vsCz0ks/setwelcome-en-1.png"
-				}
+				},
+			},
+			fr: {
+				body: "   {pn} text [<texte> | reset] : modifier le texte de bienvenue ou rétablir le texte par défaut. Variables disponibles : {userName} (nom), {userNameTag} (mention), {boxName} (nom du groupe), {multiple} (forme plurielle), {session} (moment de la journée).\\nExemple : {pn} text Bonjour {userName}, bienvenue dans {boxName} !\\nRéponds à un message avec {pn} file pour ajouter une image, une vidéo ou une piste audio.\\n{pn} file reset : supprimer les pièces jointes."
 			}
 		}
 	},
@@ -73,6 +77,9 @@ module.exports = {
 			resetedFile: "Reseted file attachments successfully",
 			missingFile: "Please reply this message with image/video/audio file",
 			addedFile: "Added %1 file attachments to your group welcome message"
+		},
+		fr: {
+			turnedOn: "Le message de bienvenue est activé.", turnedOff: "Le message de bienvenue est désactivé.", missingContent: "Saisis le texte du message de bienvenue.", edited: "Message de bienvenue du groupe modifié : %1", reseted: "Le message de bienvenue a été réinitialisé.", noFile: "Aucune pièce jointe de bienvenue à supprimer.", resetedFile: "Les pièces jointes du message de bienvenue ont été supprimées.", missingFile: "Réponds à ce message en joignant une image, une vidéo ou un fichier audio.", addedFile: "%1 pièce(s) jointe(s) ajoutée(s) au message de bienvenue du groupe."
 		}
 	},
 

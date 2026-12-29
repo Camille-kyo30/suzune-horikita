@@ -18,6 +18,15 @@ module.exports = {
 			leaveType2: "bị kick",
 			defaultLeaveMessage: "{userName} đã {type} khỏi nhóm"
 		},
+		fr: {
+			session1: "matin",
+			session2: "midi",
+			session3: "après-midi",
+			session4: "soir",
+			leaveType1: "a quitté",
+			leaveType2: "a été exclu de",
+			defaultLeaveMessage: "{userName} {type} le groupe"
+		},
 		en: {
 			session1: "morning",
 			session2: "noon",

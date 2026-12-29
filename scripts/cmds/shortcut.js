@@ -10,7 +10,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: 'Thêm một phím tắt cho tin nhắn trong nhóm chat của bạn',
-			en: 'Add a shortcut for your message in group chat'
+			en: 'Add a shortcut for your message in group chat',
+			fr: 'Créer et gérer des raccourcis de messages dans le groupe'
 		},
 		category: 'custom',
 		guide: {

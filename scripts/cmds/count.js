@@ -7,7 +7,7 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Xem số lượng tin nhắn của tất cả thành viên hoặc bản thân (tính từ lúc bot vào nhóm)",
-			en: "View the number of messages of all members or yourself (since the bot joined the group)"
+			en: "View the number of messages of all members or yourself (since the bot joined the group)", fr: "Afficher le nombre de messages envoyés par les membres ou par toi-même depuis l’arrivée du bot dans le groupe"
 		},
 		category: "box chat",
 		guide: {
@@ -16,7 +16,10 @@ module.exports = {
 				+ "\n   {pn} all: dùng để xem số lượng tin nhắn của tất cả thành viên",
 			en: "   {pn}: used to view the number of messages of you"
 				+ "\n   {pn} @tag: used to view the number of messages of those tagged"
-				+ "\n   {pn} all: used to view the number of messages of all members"
+				+ "\n   {pn} all: used to view the number of messages of all members",
+			fr: "   {pn} : afficher ton nombre de messages"
+				+ "\n   {pn} @mention : afficher le nombre de messages des membres mentionnés"
+				+ "\n   {pn} all : afficher le nombre de messages de tous les membres"
 		}
 	},
 
@@ -38,6 +41,15 @@ module.exports = {
 			result: "%1 rank %2 with %3 messages",
 			yourResult: "You are ranked %1 and have sent %2 messages in this group",
 			invalidPage: "Invalid page number"
+		},
+		fr: {
+			count: "Nombre de messages envoyés par les membres :",
+			endMessage: "Les membres absents de cette liste n’ont encore envoyé aucun message.",
+			page: "Page [%1/%2]",
+			reply: "Réponds à ce message avec le numéro de page pour afficher la suite.",
+			result: "%1 est classé n° %2 avec %3 message(s).",
+			yourResult: "Tu es classé n° %1 et tu as envoyé %2 message(s) dans ce groupe.",
+			invalidPage: "Numéro de page invalide."
 		}
 	},
 

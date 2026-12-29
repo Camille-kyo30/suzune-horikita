@@ -9,11 +9,11 @@ module.exports = {
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "Send a report, feedback, or bug message to the bot admin."
+			en: "Send a report, feedback, or bug message to the bot admin.", fr: "Envoyer un signalement, un avis ou un rapport de bug à l’administrateur du bot."
 		},
 		category: "contacts admin",
 		guide: {
-			en: "   {pn} <message>"
+			en: "   {pn} <message>", fr: "   {pn} <message> : envoyer un message à l’administrateur"
 		}
 	},
 

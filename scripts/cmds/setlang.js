@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Cài đặt ngôn ngữ của bot cho nhóm chat hiện tại hoặc tất cả các nhóm chat",
-			en: "Set default language of bot for current chat or all chats"
+			en: "Set default language of bot for current chat or all chats",
+			fr: "Définir la langue du bot pour ce groupe ou pour tous les groupes"
 		},
 		category: "owner",
 		guide: {

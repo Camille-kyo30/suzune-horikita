@@ -34,7 +34,7 @@ module.exports = {
 
       const att = event.messageReply.attachments[0];
       if (att.type !== "video") {
-        api.sendMessage("The replied content must be a video.", event.threadID, event.messageID);
+        api.sendMessage("Le message auquel tu réponds doit contenir une vidéo.", event.threadID, event.messageID);
         return;
       }
 

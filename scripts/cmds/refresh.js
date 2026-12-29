@@ -7,7 +7,7 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "làm mới thông tin nhóm chat hoặc người dùng",
-			en: "refresh information of group chat or user"
+			en: "refresh information of group chat or user", fr: "Actualiser les informations d’un groupe ou d’un membre"
 		},
 		category: "box chat",
 		guide: {
@@ -18,7 +18,11 @@ module.exports = {
 			en: "   {pn} [thread | group]: refresh information of your group chat"
 				+ "\n   {pn} group <threadID>: refresh information of group chat by ID"
 				+ "\n\n   {pn} user: refresh information of your user"
-				+ "\n   {pn} user [<userID> | @tag]: refresh information of user by ID"
+				+ "\n   {pn} user [<userID> | @tag]: refresh information of user by ID",
+			fr: "   {pn} [thread | group] : actualiser les informations de ce groupe"
+				+ "\n   {pn} group <identifiant> : actualiser les informations du groupe indiqué"
+				+ "\n   {pn} user : actualiser tes informations"
+				+ "\n   {pn} user [<identifiant> | @mention] : actualiser les informations d’un membre"
 		}
 	},
 
@@ -42,6 +46,17 @@ module.exports = {
 			refreshUserTargetSuccess: "✅ | Refresh information of user %1 successfully!",
 			errorRefreshMyUser: "❌ | Error when refresh information of your user",
 			errorRefreshUserTarget: "❌ | Error when refresh information of user %1"
+		},
+		fr: {
+			refreshMyThreadSuccess: "✅ | Les informations de ce groupe ont été actualisées.",
+			refreshThreadTargetSuccess: "✅ | Les informations du groupe %1 ont été actualisées.",
+			errorRefreshMyThread: "❌ | Impossible d’actualiser les informations de ce groupe.",
+			errorRefreshThreadTarget: "❌ | Impossible d’actualiser les informations du groupe %1.",
+			refreshMyUserSuccess: "✅ | Tes informations ont été actualisées.",
+			refreshUserTargetSuccess: "✅ | Les informations du membre %1 ont été actualisées.",
+			errorRefreshMyUser: "❌ | Impossible d’actualiser tes informations.",
+			errorRefreshUserTarget: "❌ | Impossible d’actualiser les informations du membre %1."
+		}
 		}
 	},
 

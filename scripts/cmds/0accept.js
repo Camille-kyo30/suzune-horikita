@@ -8,9 +8,9 @@ module.exports = {
     author: "Aminul Sardar",
     countDown: 8,
     role: 2,
-    shortDescription: { en: "Accept or reject friend requests", fr: "Accepter ou refuser les demandes d’ajout" },
+    shortDescription: { en: "Accept or reject demande d’ajouts", fr: "Accepter ou refuser les demandes d’ajout" },
     longDescription: { en: "Manage pending friend requests", fr: "Gérer les demandes d’ajout en attente" },
-    category: "Utility",
+    category: "Utilitaires",
   },
 
   onReply: async function ({ message, Reply, event, api, commandName }) {
@@ -46,7 +46,7 @@ module.exports = {
       form.doc_id = "4108254489275063";
     }
     else {
-      return api.sendMessage("Please select <add | del > <target number | or \"all\">", event.threadID, event.messageID);
+      return api.sendMessage("Choisis <add | del> <numéro de demande | all>", event.threadID, event.messageID);
     }
 
     let targetIDs = args.slice(1);
@@ -63,7 +63,7 @@ module.exports = {
     for (const stt of targetIDs) {
       const u = listRequest[parseInt(stt) - 1];
       if (!u) {
-        failed.push(`Can't find stt ${stt} in the list`);
+        failed.push(`Impossible de trouver la demande n° ${stt} dans la liste`);
         continue;
       }
       form.variables.input.friend_requester_id = u.node.id;
@@ -90,10 +90,10 @@ module.exports = {
     }
 
     if (success.length > 0) {
-      api.sendMessage(`» The ${args[0] === 'add' ? 'friend request' : 'friend request deletion'} has been processed for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» The following ${failed.length} people encountered errors: ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
+      api.sendMessage(`» The ${args[0] === 'add' ? 'friend request' : 'suppression de demande d’ajout'} has been processed for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» Les erreurs concernent ${failed.length} personne(s): ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
     } else {
       api.unsendMessage(messageID); // Unsend the message if the response is incorrect
-      return api.sendMessage("Invalid response. Please provide a valid response.", event.threadID);
+      return api.sendMessage("Réponse invalide. Saisis une réponse autorisée.", event.threadID);
     }
 
     api.unsendMessage(messageID); // Unsend the message after it has been processed
@@ -112,12 +112,12 @@ module.exports = {
     let i = 0;
     for (const user of listRequest) {
       i++;
-      msg += (`\n${i}. Name: ${user.node.name}`
-        + `\nID: ${user.node.id}`
-        + `\nUrl: ${user.node.url.replace("www.facebook", "fb")}`
-        + `\nTime: ${moment(user.time * 1009).tz("Asia/Manila").format("DD/MM/YYYY HH:mm:ss")}\n`);
+      msg += (`\n${i}. Nom : ${user.node.name}`
+        + `\nIdentifiant : ${user.node.id}`
+        + `\nLien : ${user.node.url.replace("www.facebook", "fb")}`
+        + `\nDate : ${moment(user.time * 1009).tz("Asia/Manila").format("DD/MM/YYYY HH:mm:ss")}\n`);
     }
-    api.sendMessage(`${msg}\nReply to this message with content: <add | del> <comparison | or "all"> to take action`, event.threadID, (e, info) => {
+    api.sendMessage(`${msg}\nRéponds à ce message avec : <add | del> <numéro de demande | all> pour effectuer une action`, event.threadID, (e, info) => {
       global.GoatBot.onReply.set(info.messageID, {
         commandName,
         messageID: info.messageID,

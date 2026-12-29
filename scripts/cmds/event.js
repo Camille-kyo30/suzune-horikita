@@ -18,7 +18,7 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Quản lý các tệp lệnh event của bạn",
-			en: "Manage your event command files"
+			en: "Manage your event command files", fr: "Gérer les fichiers des commandes événementielles"
 		},
 		category: "owner",
 		guide: {
@@ -29,7 +29,11 @@ module.exports = {
 			en: "{pn} load <command file name>"
 				+ "\n{pn} loadAll"
 				+ "\n{pn} install <url> <command file name>: Download and load event command, url is the path to the command file (raw)"
-				+ "\n{pn} install <code> <command file name>: Download and load event command, code is the code of the command file (raw)"
+				+ "\n{pn} install <code> <command file name>: Download and load event command, code is the code of the command file (raw)",
+			fr: "{pn} load <nom du fichier> : charger une commande événementielle"
+				+ "\n{pn} loadAll : charger toutes les commandes événementielles"
+				+ "\n{pn} unload <nom> : décharger une commande"
+				+ "\n{pn} install <url ou code> <nom.js> : installer une commande événementielle"
 		}
 	},
 
@@ -73,6 +77,26 @@ module.exports = {
 			missingFile: "⚠️ | File \"%1\" not found",
 			invalidFileName: "⚠️ | Invalid file name",
 			unloadedFile: "✅ | Unloaded command \"%1\""
+		},
+		fr: {
+			missingFileName: "⚠️ | Saisis le nom de la commande à charger.",
+			loaded: "✅ | La commande événementielle « %1 » a été chargée.",
+			loadedError: "❌ | Échec du chargement de « %1 » :\\n%2 : %3",
+			loadedSuccess: "✅ | %1 commande(s) événementielle(s) chargée(s).",
+			loadedFail: "❌ | Échec du chargement de %1 commande(s) :\\n%2",
+			missingCommandNameUnload: "⚠️ | Saisis le nom de la commande à décharger.",
+			unloaded: "✅ | La commande événementielle « %1 » a été déchargée.",
+			unloadedError: "❌ | Échec du déchargement de « %1 » :\\n%2 : %3",
+			missingUrlCodeOrFileName: "⚠️ | Saisis une URL ou un code, ainsi que le nom du fichier à installer.",
+			missingUrlOrCode: "⚠️ | Saisis l’URL ou le code du fichier de commande à installer.",
+			missingFileNameInstall: "⚠️ | Saisis le nom du fichier avec l’extension .js.",
+			invalidUrlOrCode: "⚠️ | Impossible de récupérer le code de la commande.",
+			alreadExist: "⚠️ | Ce fichier existe déjà. Réagis à ce message pour confirmer son remplacement.",
+			installed: "✅ | La commande « %1 » a été installée. Fichier enregistré dans : %2",
+			installedError: "❌ | Échec de l’installation de « %1 » :\\n%2 : %3",
+			missingFile: "⚠️ | Fichier « %1 » introuvable.",
+			invalidFileName: "⚠️ | Nom de fichier invalide.",
+			unloadedFile: "✅ | La commande « %1 » a été déchargée."
 		}
 	},
 

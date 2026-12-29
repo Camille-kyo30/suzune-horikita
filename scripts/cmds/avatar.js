@@ -9,7 +9,7 @@ module.exports = {
 		cooldowns: 5,
 		role: 0,
 		description: {
-			en: "Create an anime avatar with a signature"
+			en: "Create an anime avatar with a signature", fr: "Créer un avatar de style anime avec un texte et une signature"
 		},
 		category: "image",
 		guide: {

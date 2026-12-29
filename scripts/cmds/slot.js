@@ -5,11 +5,14 @@ module.exports = {
     author: "Aminul Sardar",
     shortDescription: {
       en: "Slot game",
+      fr: "Jeu de machine à sous",
     },
     longDescription: {
       en: "A slot game with a 50% chance to win.",
+      fr: "Un jeu de machine à sous avec une chance de gain annoncée de 50 %.",
     },
     category: "game",
+    guide: { en: "{pn} <mise>", fr: "{pn} <mise>" },
   },
   langs: {
     en: {
@@ -20,6 +23,14 @@ module.exports = {
       lose_message: "You lost %1$... 😔",
       jackpot_message: "Congratulations! You hit the jackpot and won %1$! 🤑",
     },
+    fr: {
+      invalid_amount: "Veuillez saisir un montant de mise valide.",
+      not_enough_money: "Tu ne disposes pas d’assez de pièces pour cette mise.",
+      spin_message: "La machine tourne…",
+      win_message: "Tu as gagné %1 pièces ! 🎉",
+      lose_message: "Tu as perdu %1 pièces…",
+      jackpot_message: "Félicitations ! Tu remportes %1 pièces ! 🤑"
+    }
   },
   onStart: async function ({ args, message, event, envCommands, usersData, commandName, getLang }) {
     const { senderID } = event;

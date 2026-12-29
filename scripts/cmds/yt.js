@@ -34,7 +34,7 @@ module.exports = {
       const data = res.data;
 
       if (!data || data.length === 0) {
-        return api.sendMessage("😔 No videos found! Try another keyword.", threadID, messageID);
+        return api.sendMessage("😔 Aucune vidéo trouvée ! Essaie un autre mot-clé.", threadID, messageID);
       }
 
       const videos = data.slice(0, 5); // Top 5 results
@@ -42,15 +42,15 @@ module.exports = {
 
       // Build message with thumbnails
       let attachments = [];
-      let msg = `🎬 **YouTube Search Results** 🎬\n🔎 **Query:** ${query}\n\n`;
+      let msg = `🎬 **Résultats de recherche YouTube** 🎬\n🔎 **Query:** ${query}\n\n`;
       msg += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
 
       for (let i = 0; i < videos.length; i++) {
         const v = videos[i];
         msg += `✨ **${i + 1}. ${v.title}**\n`;
-        msg += `👤 Channel: ${v.author?.name || "Unknown"}\n`;
+        msg += `👤 Chaîne : ${v.author?.name || "Unknown"}\n`;
         msg += `⏱ Duration: ${v.duration?.timestamp || "N/A"}\n`;
-        msg += `👁 Views: ${v.views?.toLocaleString() || "N/A"}\n`;
+        msg += `👁 Vues : ${v.views?.toLocaleString() || "N/A"}\n`;
         msg += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
 
         // Download thumbnail if available
@@ -64,7 +64,7 @@ module.exports = {
         }
       }
 
-      msg += `\n📥 Reply with **1-${videos.length}** to download your chosen video!\n⚡ Powered by Aminul API`;
+      msg += `\n📥 Réponds avec un nombre de **1 à ${videos.length}** pour choisir une vidéo !\n⚡ Powered by Aminul API`;
 
       return api.sendMessage({ 
         body: msg, 

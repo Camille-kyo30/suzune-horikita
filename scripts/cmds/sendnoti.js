@@ -9,7 +9,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Tạo và gửi thông báo đến các nhóm do bạn quản lý",
-			en: "Create and send notification to groups that you manage"
+			en: "Create and send notification to groups that you manage",
+			fr: "Créer et envoyer des annonces aux groupes que tu gères"
 		},
 		category: "box chat",
 		guide: {

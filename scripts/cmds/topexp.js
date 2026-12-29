@@ -34,7 +34,7 @@ module.exports = {
 
     const topUsersList = topExp.map((user, index) => `${index + 1}. ${user.name}: ${user.exp}`);
 
-    const messageText = `Top 10 Rank Users:\n${topUsersList.join('\n')}`;
+    const messageText = `Top 10 des membres :\n${topUsersList.join('\n')}`;
 
     message.reply(messageText);
   }

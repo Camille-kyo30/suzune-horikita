@@ -9,12 +9,14 @@ module.exports = {
 		role: 2,
 		description: {
 			vi: "Test code nhanh",
-			en: "Test code quickly"
+			en: "Test code quickly",
+      fr: "Exécuter rapidement un extrait de code"
 		},
 		category: "owner",
 		guide: {
 			vi: "{pn} <đoạn code cần test>",
-			en: "{pn} <code to test>"
+			en: "{pn} <code to test>",
+      fr: "{pn} <code à tester>"
 		}
 	},
 
@@ -24,6 +26,9 @@ module.exports = {
 		},
 		en: {
 			error: "❌ An error occurred:"
+		},
+		fr: {
+			error: "❌ Une erreur est survenue :"
 		}
 	},
 

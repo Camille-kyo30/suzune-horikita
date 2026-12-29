@@ -11,11 +11,11 @@ module.exports = {
 		countDown: 5,
 		role: 2,
 		description: {
-			en: "Turn on/off only admin can use bot"
+			en: "Turn on/off only admin can use bot", fr: "Autoriser uniquement les administrateurs à utiliser le bot"
 		},
 		category: "owner",
 		guide: {
-			en: "   {pn} [on | off]: Turn on/off only admin can use bot\n   {pn} noti [on | off]: Turn on/off notification when non-admin user uses bot"
+			en: "   {pn} [on | off]: Turn on/off only admin can use bot\n   {pn} noti [on | off]: Turn on/off notification when non-admin user uses bot", fr: "   {pn} [on | off] : activer ou désactiver le mode réservé aux administrateurs\n   {pn} noti [on | off] : activer ou désactiver les notifications lorsqu’un non-administrateur utilise le bot"
 		}
 	},
 

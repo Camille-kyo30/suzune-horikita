@@ -19,6 +19,12 @@ module.exports = {
 			kicked: "\n❌\nSự kiện: bot bị kick\n- Người kick: %1",
 			footer: "\n- User ID: %1\n- Nhóm: %2\n- ID nhóm: %3\n- Thời gian: %4"
 		},
+		fr: {
+			title: "====== Journal du bot ======",
+			added: "\n✅\nÉvénement : le bot a été ajouté à un nouveau groupe\n- Ajouté par : %1",
+			kicked: "\n❌\nÉvénement : le bot a été exclu du groupe\n- Exclusion effectuée par : %1",
+			footer: "\n- Identifiant utilisateur : %1\n- Groupe : %2\n- Identifiant du groupe : %3\n- Date et heure : %4"
+		},
 		en: {
 			title: "====== Bot logs ======",
 			added: "\n✅\nEvent: bot has been added to a new group\n- Added by: %1",

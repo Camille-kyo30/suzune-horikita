@@ -8,9 +8,9 @@ module.exports = {
 		author: "Aminul Sardar",
 		countDown: 5,
 		role: 1,
-		description: "Add user to your group chat",
+		description: { en: "Add user to your group chat", fr: "Ajouter un membre à votre groupe" },
 		category: "box chat",
-		guide: "{pn} [profile link | uid]"
+		guide: { en: "{pn} [profile link | uid]", fr: "{pn} [lien du profil | identifiant]" }
 	},
 
 	langs: {

@@ -7,7 +7,8 @@ module.exports = {
 		role: 1,
 		description: {
 			vi: "Chỉnh sửa role của lệnh (những lệnh có role < 2)",
-			en: "Edit role of command (commands with role < 2)"
+			en: "Edit role of command (commands with role < 2)",
+			fr: "Modifier le niveau d’autorisation d’une commande"
 		},
 		category: "info",
 		guide: {

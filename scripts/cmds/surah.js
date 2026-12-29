@@ -12,7 +12,8 @@ module.exports = {
     longDescription: { en: "Fetch Surah information with translation and recitation", fr: "Afficher les informations d’une sourate, sa traduction et sa récitation" },
     category: "religion",
     guide: {
-      en: "{pn} <surah_number>\nExample: {pn} 103"
+      en: "{pn} <surah_number>\nExample: {pn} 103",
+      fr: "{pn} <numéro de sourate>\nExemple : {pn} 103"
     }
   },
 

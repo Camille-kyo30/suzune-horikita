@@ -11,11 +11,11 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Bật/tắt thông báo level up",
-			en: "Turn on/off level up notification"
+			en: "Turn on/off level up notification", fr: "Activer ou désactiver les notifications de changement de niveau"
 		},
 		category: "rank",
 		guide: {
-			en: "{pn} [on | off]"
+			en: "{pn} [on | off]", fr: "{pn} on : activer les notifications de niveau\n{pn} off : désactiver les notifications de niveau"
 		},
 		envConfig: {
 			deltaNext: 5
@@ -34,6 +34,13 @@ module.exports = {
 			turnedOn: "Turned on level up notification",
 			turnedOff: "Turned off level up notification",
 			notiMessage: "🎉🎉 Congratulations on reaching level %1"
+		},
+		fr: {
+			syntaxError: "Syntaxe incorrecte. Utilise uniquement {pn} on ou {pn} off.",
+			turnedOn: "Les notifications de changement de niveau sont activées.",
+			turnedOff: "Les notifications de changement de niveau sont désactivées.",
+			notiMessage: "🎉🎉 Félicitations ! Tu viens d’atteindre le niveau %1."
+		}
 		}
 	},
 

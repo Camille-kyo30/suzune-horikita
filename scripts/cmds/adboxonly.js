@@ -8,7 +8,7 @@ module.exports = {
 		role: 1,
 		description: { en: "Turn on/off only admin box can use bot", fr: "Réserver l’utilisation du bot aux administrateurs du groupe" },
 		category: "box chat",
-		guide: "{pn} [on | off]: turn on/off the mode only admin of group can use bot\n{pn} noti [on | off]: turn on/off the notification when user is not admin of group use bot"
+		guide: { en: "{pn} [on | off]: turn on/off the mode only admin of group can use bot\n{pn} noti [on | off]: turn on/off the notification when user is not admin of group use bot", fr: "{pn} [on | off] : réserver ou non le bot aux administrateurs du groupe.\n{pn} noti [on | off] : activer ou désactiver les notifications aux non-administrateurs." }
 	},
 
 	langs: {

@@ -9,11 +9,11 @@ module.exports = {
 		countDown: 5,
 		role: 0,
 		description: {
-			en: "Turn on do not disturb mode. When someone tags you, the bot will notify them that you are busy."
+			en: "Turn on do not disturb mode. When someone tags you, the bot will notify them that you are busy.", fr: "Activer le mode Ne pas déranger : le bot informe les membres qui te mentionnent que tu es occupé."
 		},
 		category: "box chat",
 		guide: {
-			en: "   {pn} [empty | <reason>]: turn on do not disturb mode\n   {pn} off: turn off do not disturb mode"
+			en: "   {pn} [empty | <reason>]: turn on do not disturb mode\n   {pn} off: turn off do not disturb mode", fr: "   {pn} [vide | <motif>] : activer le mode Ne pas déranger\n   {pn} off : désactiver le mode Ne pas déranger"
 		}
 	},
 

@@ -24,14 +24,14 @@ module.exports = {
     const permission = ["100042408666316",
  "100079713053098"];
   if (!permission.includes(event.senderID)) {
-    api.sendMessage("You don't have enough permission to use this command. Teri aaukat ki bahar he ye cmd", event.threadID, event.messageID);
+    api.sendMessage("Tu n’as pas l’autorisation nécessaire pour utiliser cette commande.", event.threadID, event.messageID);
     return;
   }
     const query = args[0];
     const amount = parseInt(args[1]);
 
     if (!query || !amount) {
-      return api.sendMessage("Invalid command arguments. Usage: set [query] [amount]", event.threadID);
+      return api.sendMessage("Arguments invalides. Utilisation : set [money|exp] [montant]", event.threadID);
     }
 
     const { messageID, senderID, threadID } = event;
@@ -48,7 +48,7 @@ module.exports = {
 
     const userData = await usersData.get(targetUser);
     if (!userData) {
-      return api.sendMessage("User not found.", threadID);
+      return api.sendMessage("Membre introuvable.", threadID);
     }
 
     const name = await usersData.getName(targetUser);
@@ -60,7 +60,7 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set experience points to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`Les points d’expérience de ${name} ont été définis à ${amount}.`, threadID);
     } else if (query.toLowerCase() === 'money') {
       await usersData.set(targetUser, {
         money: amount,
@@ -68,9 +68,9 @@ module.exports = {
         data: userData.data
       });
 
-      return api.sendMessage(`Set coins to ${amount} for ${name}.`, threadID);
+      return api.sendMessage(`Le solde de pièces de ${name} a été défini à ${amount}.`, threadID);
     } else {
-      return api.sendMessage("Invalid query. Use 'exp' to set experience points or 'money' to set coins.", threadID);
+      return api.sendMessage("Option invalide. Utilise « exp » pour définir l’expérience ou « money » pour définir les pièces.", threadID);
     }
   }
 };

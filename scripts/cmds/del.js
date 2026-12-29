@@ -26,10 +26,10 @@ role: 2,
     fs.unlink(filePath, (err) => {
       if (err) {
         console.error(err);
-        api.sendMessage(`âŽï¸ | Échec de la suppression de ${fileName}.`, event.threadID);
+        api.sendMessage(`❌ | Échec de la suppression de ${fileName}.`, event.threadID);
         return;
       }
-      api.sendMessage(`âœ…ï¸ ( ${fileName} ) Suppression réussie !`, event.threadID);
+      api.sendMessage(`✅ | Le fichier ${fileName} a été supprimé avec succès.`, event.threadID);
     });
   }
 };

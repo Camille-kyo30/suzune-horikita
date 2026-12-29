@@ -7,11 +7,13 @@ module.exports = {
 		countDown: 5,
 		role: 1,
 		description: {
-			en: "Turn on/off/add/remove bad words warning, if a member violates, he will be warned, the second time he will be kicked out of the chat box"
+			en: "Turn on/off/add/remove bad words warning, if a member violates, he will be warned, the second time he will be kicked out of the chat box",
+			fr: "Gérer les mots interdits et avertir les membres qui les utilisent. Une deuxième infraction entraîne leur expulsion du groupe."
 		},
 		category: "box chat",
 		guide: {
-			en: "{pn} add <words>: add banned words (you can add multiple words separated by commas \",\" or vertical bars \"|\")\n{pn} delete <words>: delete banned words (you can delete multiple words separated by commas \",\" or vertical bars \"|\")\n{pn} list <hide | leave blank>: show banned words list (add \"hide\" to hide banned words)\n{pn} unwarn [<userID> | <@tag>]: remove 1 warning of a member\n{pn} on: turn on warning\n{pn} off: turn off warning"
+			en: "{pn} add <words>: add banned words (you can add multiple words separated by commas \",\" or vertical bars \"|\")\n{pn} delete <words>: delete banned words (you can delete multiple words separated by commas \",\" or vertical bars \"|\")\n{pn} list <hide | leave blank>: show banned words list (add \"hide\" to hide banned words)\n{pn} unwarn [<userID> | <@tag>]: remove 1 warning of a member\n{pn} on: turn on warning\n{pn} off: turn off warning",
+			fr: "{pn} add <mots> : ajouter des mots interdits (sépare-les par des virgules ou |)\n{pn} delete <mots> : supprimer des mots interdits\n{pn} list [hide] : afficher la liste (hide masque les mots)\n{pn} unwarn [ID | @mention] : retirer un avertissement\n{pn} on : activer la protection\n{pn} off : désactiver la protection"
 		}
 	},
 
@@ -40,6 +42,31 @@ module.exports = {
 			warned2: "⚠️ | Banned word \"%1\" detected again. You have violated twice and will be removed from the group.",
 			needAdmin: "Bot needs admin privileges to remove banned members",
 			unwarned: "✅ | Removed banned words warning for user %1 | %2"
+		},
+		fr: {
+		  "onText": "activée",
+		  "offText": "désactivée",
+		  "onlyAdmin": "⚠️ | Seuls les administrateurs peuvent ajouter des mots interdits.",
+		  "missingWords": "⚠️ | Saisis les mots à interdire.",
+		  "addedSuccess": "✅ | %1 mot(s) interdit(s) ajouté(s) à la liste.",
+		  "alreadyExist": "❌ | %1 mot(s) sont déjà présents : %2",
+		  "tooShort": "⚠️ | %1 mot(s) sont trop courts (moins de 2 caractères) : %2",
+		  "onlyAdmin2": "⚠️ | Seuls les administrateurs peuvent supprimer des mots interdits.",
+		  "missingWords2": "⚠️ | Saisis les mots à supprimer.",
+		  "deletedSuccess": "✅ | %1 mot(s) interdit(s) supprimé(s).",
+		  "notExist": "❌ | %1 mot(s) introuvables dans la liste : %2",
+		  "emptyList": "⚠️ | La liste des mots interdits est vide.",
+		  "badWordsList": "📑 | Mots interdits dans ce groupe : %1",
+		  "onlyAdmin3": "⚠️ | Seuls les administrateurs peuvent %1 cette protection.",
+		  "turnedOnOrOff": "✅ | Protection contre les mots interdits %1.",
+		  "onlyAdmin4": "⚠️ | Seuls les administrateurs peuvent retirer les avertissements.",
+		  "missingTarget": "⚠️ | Indique un identifiant ou mentionne un membre.",
+		  "notWarned": "⚠️ | Le membre %1 n’a reçu aucun avertissement pour mot interdit.",
+		  "removedWarn": "✅ | Un avertissement pour mot interdit a été retiré à %1 | %2.",
+		  "warned": "⚠️ | Le mot interdit « %1 » a été détecté. Une nouvelle infraction entraînera ton exclusion du groupe.",
+		  "warned2": "⚠️ | Le mot interdit « %1 » a de nouveau été détecté. Tu seras exclu du groupe.",
+		  "needAdmin": "Le bot doit être administrateur pour expulser les membres.",
+		  "unwarned": "✅ | Avertissement retiré pour le membre %1 | %2."
 		}
 	},
 

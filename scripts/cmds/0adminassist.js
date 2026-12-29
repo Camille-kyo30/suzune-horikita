@@ -15,7 +15,8 @@ module.exports = {
     },
     longDescription: {
       vi: "Thêm, xóa, sửa quyền admin",
-      en: "Add, remove, edit admin role"
+      en: "Add, remove, edit admin role",
+      fr: "Ajouter, retirer ou modifier les droits d’administration"
     },
     category: "box chat",
     guide: {

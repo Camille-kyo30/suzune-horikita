@@ -10,7 +10,8 @@ module.exports = {
 		role: 0,
 		description: {
 			vi: "Chỉnh sửa nội dung/bật/tắt tin nhắn tạm biệt thành viên rời khỏi nhóm chat của bạn",
-			en: "Edit content/turn on/off leave message when member leave your group chat"
+			en: "Edit content/turn on/off leave message when member leave your group chat",
+            fr: "Modifier, activer ou désactiver le message envoyé lorsqu’un membre quitte le groupe"
 		},
 		category: "custom",
 		guide: {
@@ -77,7 +78,18 @@ module.exports = {
 			resetedFile: "Reseted leave message attachment file successfully",
 			missingFile: "Please reply this message with image/video/audio file",
 			addedFile: "Added %1 attachment file to your leave message"
-		}
+		},
+        fr: {
+            turnedOn: "Message de départ activé.",
+            turnedOff: "Message de départ désactivé.",
+            missingContent: "Veuillez saisir le texte du message.",
+            edited: "Le message de départ du groupe a été modifié :\n%1",
+            reseted: "Le message de départ a été réinitialisé.",
+            noFile: "Aucun fichier joint au message de départ à supprimer.",
+            resetedFile: "Le fichier joint au message de départ a été supprimé.",
+            missingFile: "Réponds à ce message avec une image, une vidéo ou un fichier audio.",
+            addedFile: "%1 fichier(s) ajouté(s) au message de départ du groupe."
+        }
 	},
 
 	onStart: async function ({ args, threadsData, message, event, commandName, getLang }) {
