@@ -3,10 +3,8 @@
 Une personnalisation française de Goat-Bot-V2, avec une identité inspirée de Suzune Horikita de Classroom of the Elite.
 
 ## GIF
-✅ 𝐋𝐢𝐞𝐧 𝐈𝐦𝐠𝐮𝐫 : https://i.imgur.com/xhKPWbO.gif
-
 <p align="center">
-  <img src="https://i.imgur.com/xhKPWbO.gif" alt="GIF Suzune Horikita" width="500">
+  <img src="https://i.imgur.com/xhKPWbO.gif" alt="GIF Suzune Horikita" width="700" style="max-width: 100%; height: auto;">
 </p>
 
 ## Identité
