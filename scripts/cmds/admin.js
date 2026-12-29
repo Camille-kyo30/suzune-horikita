@@ -9,11 +9,11 @@ module.exports = {
 		countDown: 5,
 		role: 2,
 		description: {
-			en: "Add, remove, or list bot admins"
+			en: "Add, remove, or list bot admins", fr: "Ajouter, retirer ou afficher les administrateurs du bot"
 		},
 		category: "box chat",
 		guide: {
-			en: "   {pn} [add | -a] <uid | @tag>: Add admin role for user\n   {pn} [remove | -r] <uid | @tag>: Remove admin role of user\n   {pn} [list | -l]: List all admins"
+			en: "   {pn} [add | -a] <uid | @tag>: Add admin role for user\n   {pn} [remove | -r] <uid | @tag>: Remove admin role of user\n   {pn} [list | -l]: List all admins", fr: "Afficher tous les administrateurs"
 		}
 	},
 
