@@ -8,8 +8,9 @@ const BOTTOM = "━━━━━ *:･ﾟ✧*:･ﾟ✧";
 
 // caractères de cadre, crochets de titre et séparateurs
 const FRAME = /[\u2500-\u259F『』【】〖〗]/g;
-const ONLY_DECOR = /^[\s\u2500-\u259F『』【】〖〗═=\-—_~•·◇◆✦✧･ﾟ*:.]*$/;
-const BRAND = /^\s*🎀\s*Mini ?bot\s*🎀\s*$/i;
+const ONLY_DECOR = /^[\s\u2500-\u259F\u25AC-\u25B1『』【】〖〗═=\-—_~•·◇◆✦✧･ﾟ*:.]*$/;
+// signatures et citations décoratives, retirées pour garder des messages courts
+const BRAND = /^\s*(🎀\s*Mini ?bot(\s*🎀)?\s*$|🖋️\s*«)/i;
 
 const bold = text => [...text.normalize("NFD").toUpperCase()].map(c => {
   const n = c.charCodeAt(0);
@@ -42,7 +43,7 @@ function decorate(text) {
     const framed = /[╔╭┏┌『【〖]/.test(raw);
     if (ONLY_DECOR.test(raw) && raw.trim()) {
       // on garde les puces et points seuls, on retire les lignes de cadre
-      if (/[\u2500-\u259F═]|[-—_=~]{3,}|✧/.test(raw)) continue;
+      if (/[\u2500-\u259F\u25AC-\u25B1═]|[-—_=~]{3,}|✧/.test(raw)) continue;
     }
     if (framed && !title && !lines.some(l => l.trim())) {
       const found = raw.replace(FRAME, " ").replace(/\s+/g, " ").trim();
@@ -57,7 +58,7 @@ function decorate(text) {
   const emoji = (title.match(/^\p{Extended_Pictographic}\uFE0F?/u) || [])[0];
   if (emoji) title = title.slice(emoji.length).trim();
 
-  const body = lines.map((l, i) => (i === 0 ? `    ✦ ${l.trimStart()}` : l.trim() ? `    ${l}` : "")).join("\n");
+  const body = lines.filter(l => l.trim()).map((l, i) => (i === 0 ? `    ✦ ${l.trim()}` : `    ${l}`)).join("\n");
   return [TOP, `    ${emoji || "🌙"} ${bold(title)}`, body, BOTTOM].filter(Boolean).join("\n");
 }
 

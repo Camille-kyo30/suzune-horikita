@@ -1,35 +1,18 @@
 const fs = require("fs-extra");
 const { utils } = global;
 
-const CITATIONS = [
-	"Choisis bien. Je ne répéterai pas.",
-	"Un bon élève connaît ses outils.",
-	"La précision évite les erreurs."
-];
-
-const carte = (titre, corps) =>
-	`♟️ ─ 𝐒𝐔𝐙𝐔𝐍𝐄 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 ─ ♟️\n` +
-	`      ${titre}\n` +
-	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n\n` +
-	`${corps}\n\n` +
-	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n` +
-	`🖋️ « ${CITATIONS[Math.floor(Math.random() * CITATIONS.length)]} »\n` +
-	`🎀 Mini bot`;
+// le décor est ajouté automatiquement par func/style.js
+const carte = (titre, corps) => `『 ${titre} 』\n${corps}`;
 
 const fiche = threadID => {
 	const groupe = utils.getPrefix(threadID);
-	return carte("🔑 𝐏𝐑𝐄́𝐅𝐈𝐗𝐄",
-		`◆ Système : ${global.GoatBot.config.prefix}\n` +
-		`◆ Ce groupe : ${groupe}\n\n` +
-		`➤ ${groupe}help : voir les commandes\n` +
-		`➤ ${groupe}prefix <symbole> : changer\n` +
-		`➤ ${groupe}prefix reset : réinitialiser`);
+	return carte("🔑 PRÉFIXE", `Ici : ${groupe}\nMenu : ${groupe}help`);
 };
 
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "3.0",
+		version: "4.0",
 		author: "Aminul Sardar, style : Camille Uchiha",
 		countDown: 5,
 		role: 0,

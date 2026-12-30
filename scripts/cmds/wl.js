@@ -1,78 +1,60 @@
+const fs = require("fs-extra");
+
+const frame = body => `🎀 Mini bot 🎀\n╔═══『 🔇 LISTE BLANCHE 』═══╗\n\n${body}\n\n╚════════════════╝`;
+
 module.exports = {
   config: {
     name: "wl",
     aliases: ["whitelist"],
-    version: "1.0",
+    version: "2.0.0",
     author: "Camille Uchiha",
-    countDown: 5,
+    countDown: 3,
     role: 2,
-    description: {
-      fr: "Gérer la liste blanche (whitelist) des utilisateurs ou fils Messenger",
-      en: "Manage the whitelist for Messenger users or threads"
-    },
+    description: { fr: "Rend le bot silencieux sauf pour les admins et les utilisateurs autorisés", en: "Silence the bot except for admins and allowed users" },
     category: "owner",
-    guide: {
-      fr: "{pn} add <uid|tid> | {pn} remove <uid|tid> | {pn} list",
-      en: "{pn} add <uid|tid> | {pn} remove <uid|tid> | {pn} list"
-    }
+    guide: { en: "{pn} on | off\n{pn} add | remove (réponse, mention ou UID)\n{pn} list" }
   },
 
-  onStart: async function ({ message, args, threadsData, usersData, event }) {
+  onStart: async function ({ message, event, args, usersData }) {
+    const config = global.GoatBot.config;
+    config.whiteListMode = config.whiteListMode || { enable: false, whiteListIds: [] };
+    const wl = config.whiteListMode;
+    wl.whiteListIds = (wl.whiteListIds || []).map(String);
+    const save = () => fs.writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+    const nameOf = async id => (await usersData.getName(id).catch(() => null)) || "Inconnu";
     const sub = (args[0] || "").toLowerCase();
-    const targetId = args[1] || event.threadID;
 
-    if (!sub || !["add", "remove", "list"].includes(sub)) {
-      return message.reply("Utilisation : wl add <id> | wl remove <id> | wl list");
+    if (sub === "on" || sub === "off") {
+      wl.enable = sub === "on";
+      save();
+      return message.reply(frame(wl.enable
+        ? "🔇 Activée : je ne réponds plus qu'aux admins et aux autorisés."
+        : "🔊 Désactivée : je réponds à tout le monde."));
+    }
+
+    if (sub === "add" || sub === "remove") {
+      const mentions = Object.keys(event.mentions || {});
+      const ids = event.messageReply ? [event.messageReply.senderID]
+        : mentions.length ? mentions
+        : args.slice(1).filter(a => /^\d+$/.test(a));
+      if (!ids.length) return message.reply(frame("Réponds à un message, mentionne quelqu'un ou donne son UID."));
+      const lines = [];
+      for (const id of ids.map(String)) {
+        const has = wl.whiteListIds.includes(id);
+        if (sub === "add" && !has) wl.whiteListIds.push(id);
+        if (sub === "remove") wl.whiteListIds = wl.whiteListIds.filter(x => x !== id);
+        const state = sub === "add" ? (has ? "ℹ️ déjà autorisé" : "✅ autorisé") : (has ? "🗑️ retiré" : "ℹ️ n'était pas dans la liste");
+        lines.push(`${await nameOf(id)} (${id}) : ${state}`);
+      }
+      save();
+      return message.reply(frame(lines.join("\n")));
     }
 
     if (sub === "list") {
-      const allThreads = await threadsData.getAll();
-      const whitelistedThreads = allThreads
-        .filter((t) => t.data && t.data.whitelist === true)
-        .map((t) => t.threadID);
-
-      const allUsers = await usersData.getAll();
-      const whitelistedUsers = allUsers
-        .filter((u) => u.data && u.data.whitelist === true)
-        .map((u) => u.userID);
-
-      return message.reply(
-        `📋 Liste blanche actuelle :\n• Threads (${whitelistedThreads.length}) : ${whitelistedThreads.join(", ") || "aucun"}\n• Users (${whitelistedUsers.length}) : ${whitelistedUsers.join(", ") || "aucun"}`
-      );
+      const users = await Promise.all(wl.whiteListIds.map(async (id, i) => `${i + 1}. ${await nameOf(id)} (${id})`));
+      return message.reply(frame(`État : ${wl.enable ? "🔇 activée" : "🔊 désactivée"}\n\n${users.join("\n") || "Aucun utilisateur ajouté."}`));
     }
 
-    if (!targetId) {
-      return message.reply("Veuillez fournir un identifiant valide.");
-    }
-
-    const isThread = await threadsData.get(targetId).catch(() => null);
-    if (isThread) {
-      const currentData = isThread.data || {};
-      const nextState = sub === "add";
-      await threadsData.set(targetId, { ...currentData, whitelist: nextState }, "data");
-      return message.reply(
-        nextState
-          ? `✅ Thread ${targetId} ajouté à la whitelist.`
-          : `🗑️ Thread ${targetId} retiré de la whitelist.`
-      );
-    }
-
-    const userExists = await usersData.get(targetId).catch(() => null);
-    if (userExists || /^\d+$/.test(String(targetId))) {
-      const currentData = (userExists && userExists.data) || {};
-      const nextState = sub === "add";
-      if (userExists) {
-        await usersData.set(targetId, { ...currentData, whitelist: nextState }, "data");
-      } else {
-        await usersData.create(targetId, { data: { whitelist: nextState } });
-      }
-      return message.reply(
-        nextState
-          ? `✅ Utilisateur ${targetId} ajouté à la whitelist.`
-          : `🗑️ Utilisateur ${targetId} retiré de la whitelist.`
-      );
-    }
-
-    return message.reply("Impossible de trouver ou mettre à jour cet identifiant.");
+    return message.reply(frame("wl on / off\nwl add / remove (réponse, mention ou UID)\nwl list"));
   }
 };
