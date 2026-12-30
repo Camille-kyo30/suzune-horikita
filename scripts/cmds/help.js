@@ -1,22 +1,8 @@
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
-const PAR_PAGE = 10;
-const CITATIONS = [
-	"Choisis bien. Je ne répéterai pas.",
-	"Lire la notice t'évitera des erreurs.",
-	"Les résultats parlent mieux que les mots.",
-	"Un bon élève connaît ses outils."
-];
-
-const carte = (titre, corps) =>
-	`♟️ ─ 𝐒𝐔𝐙𝐔𝐍𝐄 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 ─ ♟️\n` +
-	`      ${titre}\n` +
-	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n\n` +
-	`${corps}\n\n` +
-	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n` +
-	`🖋️ « ${CITATIONS[Math.floor(Math.random() * CITATIONS.length)]} »\n` +
-	`🎀 Mini bot`;
+// le décor est ajouté automatiquement par func/style.js
+const carte = (titre, corps) => `『 ${titre} 』\n${corps}`;
 
 // Texte d'un champ écrit soit en chaîne, soit par langue
 const texte = v => typeof v === "string" ? v : v?.fr || v?.en || v?.vi || "";
@@ -24,13 +10,13 @@ const texte = v => typeof v === "string" ? v : v?.fr || v?.en || v?.vi || "";
 module.exports = {
 	config: {
 		name: "help",
-		version: "3.0",
+		version: "4.0",
 		author: "Aminul Sardar, style : Camille Uchiha",
 		countDown: 5,
 		role: 0,
 		description: { fr: "Afficher les commandes et leur utilisation", en: "View all commands and usage" },
 		category: "info",
-		guide: { fr: "{pn} [page]\n{pn} <nom de commande>", en: "{pn} [page]\n{pn} <command name>" }
+		guide: { fr: "{pn}\n{pn} <nom de commande>", en: "{pn}\n{pn} <command name>" }
 	},
 
 	onStart: async function ({ message, args, event, role }) {
@@ -57,24 +43,18 @@ module.exports = {
 				`✎ Utilisation :\n${usage}`));
 		}
 
-		// Liste paginée
-		const liste = [...commands]
-			.filter(([, c]) => (c.config.role || 0) <= 1 || role >= c.config.role)
-			.map(([name]) => name)
-			.sort();
-		const total = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
-		const page = parseInt(args[0]) || 1;
-		if (page < 1 || page > total)
-			return message.reply(carte("⚠️ 𝐏𝐀𝐆𝐄", `La page ${page} n'existe pas.\nPages disponibles : 1 à ${total}.`));
-
-		const debut = (page - 1) * PAR_PAGE;
-		const lignes = liste.slice(debut, debut + PAR_PAGE)
-			.map((name, i) => `${String(debut + i + 1).padStart(2, "0")} ┊ ${prefix}${name}`)
+		// Toutes les commandes en un seul message, rangées par catégorie
+		const groupes = {};
+		for (const [name, c] of commands) {
+			if ((c.config.role || 0) > 1 && role < c.config.role) continue;
+			const cat = String(c.config.category || "autres").trim().toUpperCase();
+			(groupes[cat] = groupes[cat] || []).push(name);
+		}
+		const lignes = Object.keys(groupes).sort()
+			.map(cat => `📂 ${cat}\n${groupes[cat].sort().join(" • ")}`)
 			.join("\n");
+		const total = Object.values(groupes).reduce((n, l) => n + l.length, 0);
 
-		return message.reply(carte("📚 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐄𝐒",
-			`${lignes}\n\n📄 Page ${page}/${total} • ${liste.length} commandes\n` +
-			`➤ ${prefix}help ${page < total ? page + 1 : 1} : autre page\n` +
-			`➤ ${prefix}help <nom> : détails`));
+		return message.reply(carte("📚 COMMANDES", `${lignes}\nTotal : ${total}\nDétails : ${prefix}help <nom>`));
 	}
 };
