@@ -1,155 +1,80 @@
-const fs = require("fs-extra");
-const path = require("path");
 const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
-function dossier(name, quote) {
-	return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // 𝐃𝐎𝐒𝐒𝐈𝐄𝐑 ]───┐\\n` +
-		`│ 👤 Agent : ${name}\\n` +
-		`│ 📝 Note  : « ${quote} »\\n` +
-		`└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
-}
+const PAR_PAGE = 10;
+const CITATIONS = [
+	"Choisis bien. Je ne répéterai pas.",
+	"Lire la notice t'évitera des erreurs.",
+	"Les résultats parlent mieux que les mots.",
+	"Un bon élève connaît ses outils."
+];
+
+const carte = (titre, corps) =>
+	`♟️ ─ 𝐒𝐔𝐙𝐔𝐍𝐄 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 ─ ♟️\n` +
+	`      ${titre}\n` +
+	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n\n` +
+	`${corps}\n\n` +
+	`▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n` +
+	`🖋️ « ${CITATIONS[Math.floor(Math.random() * CITATIONS.length)]} »\n` +
+	`🎀 Mini bot`;
+
+// Texte d'un champ écrit soit en chaîne, soit par langue
+const texte = v => typeof v === "string" ? v : v?.fr || v?.en || v?.vi || "";
 
 module.exports = {
 	config: {
 		name: "help",
-		version: "2.5",
-		author: "Aminul Sardar",
+		version: "3.0",
+		author: "Aminul Sardar, style : Camille Uchiha",
 		countDown: 5,
 		role: 0,
-		description: {
-			en: "View all commands and usage",
-			fr: "Afficher toutes les commandes et leur utilisation",
-			vi: "Xem tất cả lệnh và cách dùng"
-		},
+		description: { fr: "Afficher les commandes et leur utilisation", en: "View all commands and usage" },
 		category: "info",
-		guide: {
-			fr: "{pn} [page]\n{pn} <nom de commande>",
-			en: "{pn} [page]\n{pn} <command name>",
-			vi: "{pn} [trang]\n{pn} <tên lệnh>"
-		}
+		guide: { fr: "{pn} [page]\n{pn} <nom de commande>", en: "{pn} [page]\n{pn} <command name>" }
 	},
 
-	langs: {
-		en: {
-			pageNotFound: "⚠️ Page %1 does not exist.",
-			commandNotFound: "⚠️ Command \"%1\" not found.",
-			helpList:
-				"╔═════•| 💜 |•═════╗\n" +
-				" GOAT-BOT 𝐏𝐑𝐎𝐉𝐄𝐂𝐓\n" +
-				"╚═════•| 💜 |•═════╝\n\n" +
-				"📜 𝐏𝐀𝐆𝐄 %1/%2 📜\n\n" +
-				" ━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━\n" +
-				"%3" +
-				" ━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━\n\n" +
-				"━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━",
+	onStart: async function ({ message, args, event, role }) {
+		const prefix = getPrefix(event.threadID);
 
-			commandInfo:
-				"╔═════•| 📖 |•═════╗\n" +
-				"   𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐃𝐄𝐓𝐀𝐈𝐋𝐒\n" +
-				"╚═════•| 📖 |•═════╝\n\n" +
-				"🔹 Name: %1\n" +
-				"🔹 Description: %2\n" +
-				"🔹 Role: %3\n" +
-				"🔹 Version: %4\n" +
-				"🔹 Author: %5\n\n" +
-				"💡 Usage:\n%6\n\n" +
-				"━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━"
-		},
-
-		fr: {
-			pageNotFound: "⚠️ La page %1 n’existe pas.",
-			commandNotFound: "⚠️ La commande « %1 » est introuvable.",
-			helpList: "╔═════•| ♟️ |•═════╗\n SUZUNE HORIKITA\n╚═════•| ♟️ |•═════╝\n\n📚 PAGE %1/%2\n\n%3\n━━━━━━━━━━━━━━━━",
-			commandInfo: "╔═════•| 📘 |•═════╗\n DÉTAILS DE LA COMMANDE\n╚═════•| 📘 |•═════╝\n\n🔹 Nom : %1\n🔹 Description : %2\n🔹 Autorisation : %3\n🔹 Version : %4\n🔹 Auteur : %5\n\n💡 Utilisation :\n%6\n\n━━━━━━━━━━━━━━━━"
-		},
-		vi: {
-			pageNotFound: "⚠️ Trang %1 không tồn tại.",
-			commandNotFound: "⚠️ Lệnh \"%1\" không tồn tại.",
-			helpList:
-				"╔═════•| 💜 |•═════╗\n" +
-				" GOAT-BOT 𝐏𝐑𝐎𝐉𝐄𝐂𝐓\n" +
-				"╚═════•| 💜 |•═════╝\n\n" +
-				"📜 𝐓𝐫𝐚𝐧𝐠 %1/%2 📜\n\n" +
-				" ━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━\n" +
-				"%3" +
-				" ━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━\n\n" +
-				"━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━",
-
-			commandInfo:
-				"╔═════•| 📖 |•═════╗\n" +
-				"   𝐓𝐇𝐎̂𝐍𝐆 𝐓𝐈𝐍 𝐋𝐄̣̂𝐍𝐇\n" +
-				"╚═════•| 📖 |•═════╝\n\n" +
-				"🔹 Tên: %1\n" +
-				"🔹 Mô tả: %2\n" +
-				"🔹 Quyền: %3\n" +
-				"🔹 Phiên bản: %4\n" +
-				"🔹 Tác giả: %5\n\n" +
-				"💡 Cách dùng:\n%6\n\n" +
-				"━❮🖤❯━━━❪🕊️❫━━━❮🩷❯━"
-		}
-	},
-
-	onStart: async function ({ message, args, event, threadsData, getLang, role }) {
-		const { threadID } = event;
-		const threadData = await threadsData.get(threadID);
-		const prefix = getPrefix(threadID);
-
-		// If user requests command details (and args[0] is not a number)
+		// Fiche d'une commande
 		if (args[0] && isNaN(args[0])) {
-			const cmdName = args[0].toLowerCase();
-			let command = commands.get(cmdName) || commands.get(aliases.get(cmdName));
+			const demande = args[0].toLowerCase();
+			const command = commands.get(demande) || commands.get(aliases.get(demande));
 			if (!command)
-				return message.reply(dossier("HELP", getLang("commandNotFound", args[0])));
+				return message.reply(carte("⚠️ 𝐈𝐍𝐓𝐑𝐎𝐔𝐕𝐀𝐁𝐋𝐄", `La commande « ${args[0]} » n'existe pas.\nTape ${prefix}help pour voir la liste.`));
 
 			const cfg = command.config;
-			const langPath = path.join(__dirname, "../../languages/cmds", `${global.GoatBot.config.language || "en"}.js`);
-			const commandTranslations = fs.existsSync(langPath) ? require(langPath) : {};
-			const translatedCommand = commandTranslations[cfg.name] || {};
-			const usage = (translatedCommand.guide || cfg.guide?.fr || cfg.guide?.en || cfg.guide || "")
-				.replace(/\{pn\}/g, prefix + cfg.name);
+			const acces = cfg.role == 0 ? "Tout le monde" : cfg.role == 1 ? "Admins du groupe" : "Admins du bot";
+			const usage = (texte(cfg.guide) || "{pn}").split("{pn}").join(prefix + cfg.name);
 
-			const roleText =
-				cfg.role == 0 ? "0 (Tous les membres)" :
-				cfg.role == 1 ? "1 (Administrateurs du groupe)" :
-				"2 (Administrateurs du bot)";
-
-			return message.reply(
-				dossier("HELP", getLang("commandInfo",
-					cfg.name,
-					translatedCommand.description || cfg.description?.fr || cfg.description?.en || cfg.description || "Aucune description",
-					roleText,
-					cfg.version || "1.0",
-					cfg.author || "Unknown",
-					usage || "Aucun guide d’utilisation"
-				))
-			);
+			return message.reply(carte("📘 𝐅𝐈𝐂𝐇𝐄",
+				`◆ Nom : ${cfg.name}\n` +
+				`◆ Rôle : ${texte(cfg.description) || texte(cfg.shortDescription) || "Aucune description"}\n` +
+				`◆ Accès : ${acces}\n` +
+				`◆ Alias : ${[].concat(cfg.aliases || []).join(", ") || "aucun"}\n` +
+				`◆ Version : ${cfg.version || "1.0"}\n` +
+				`◆ Auteur : ${cfg.author || "Inconnu"}\n\n` +
+				`✎ Utilisation :\n${usage}`));
 		}
 
-		// Else: list commands
-		let arrayInfo = [];
-		for (const [name, value] of commands) {
-			if (value.config.role > 1 && role < value.config.role) continue;
-			arrayInfo.push(name);
-		}
-		arrayInfo.sort();
-
-		// Pagination
+		// Liste paginée
+		const liste = [...commands]
+			.filter(([, c]) => (c.config.role || 0) <= 1 || role >= c.config.role)
+			.map(([name]) => name)
+			.sort();
+		const total = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
 		const page = parseInt(args[0]) || 1;
-		const numberOfOnePage = 10;
-		const totalPage = Math.ceil(arrayInfo.length / numberOfOnePage);
-		if (page < 1 || page > totalPage)
-			return message.reply(dossier("HELP", getLang("pageNotFound", page)));
+		if (page < 1 || page > total)
+			return message.reply(carte("⚠️ 𝐏𝐀𝐆𝐄", `La page ${page} n'existe pas.\nPages disponibles : 1 à ${total}.`));
 
-		const start = (page - 1) * numberOfOnePage;
-		const end = start + numberOfOnePage;
-		const listPage = arrayInfo.slice(start, end);
+		const debut = (page - 1) * PAR_PAGE;
+		const lignes = liste.slice(debut, debut + PAR_PAGE)
+			.map((name, i) => `${String(debut + i + 1).padStart(2, "0")} ┊ ${prefix}${name}`)
+			.join("\n");
 
-		let textList = "";
-		listPage.forEach((cmd, index) => {
-			textList += `│ ▪ ${start + index + 1} ➩ ${cmd}\n`;
-		});
-
-		return message.reply(dossier("HELP", getLang("helpList", page, totalPage, textList)));
+		return message.reply(carte("📚 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐄𝐒",
+			`${lignes}\n\n📄 Page ${page}/${total} • ${liste.length} commandes\n` +
+			`➤ ${prefix}help ${page < total ? page + 1 : 1} : autre page\n` +
+			`➤ ${prefix}help <nom> : détails`));
 	}
 };
