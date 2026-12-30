@@ -8,7 +8,10 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
     : "./handlerEvents.js";
   const handlerEvents = require(handlerEventsPath)(api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData);
 
-  return async function (event) {
+  const style = require("../../func/style.js");
+  style.install(api);
+
+  const handle = async function (event) {
     if (
       global.GoatBot.config.antiInbox == true &&
       (event.senderID == event.threadID || event.userID == event.senderID || event.isGroup == false) &&
@@ -78,4 +81,7 @@ api.removeUserFromGroup(event.senderID, event.threadID, (err) => {
         break;
     }
   };
+
+  // "style.run" permet de mettre le nom de la commande en titre
+  return event => style.run(event, () => handle(event));
 };
