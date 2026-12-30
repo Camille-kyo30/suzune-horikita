@@ -138,6 +138,8 @@ function createGetText2(langCode, pathCustomLang, prefix, command) {
         return getText2;
 }
 
+const TYPING_DELAY = 2000; // pause "en train d'écrire", en millisecondes (0 pour désactiver)
+
 // Un effet qui échoue ne doit jamais bloquer une commande
 async function effect(action) {
 	try { await action(); }
@@ -322,6 +324,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                                 // Effets : ⏳ et "écrit..." pendant la commande, puis ✅ ou ❌
                                 await effect(() => api.setMessageReaction("⏳", event.messageID));
                                 effect(() => api.sendTypingIndicator(true, threadID));
+                                await new Promise(resolve => setTimeout(resolve, TYPING_DELAY));
                                 await command.onStart({
                                         ...parameters,
                                         args,
