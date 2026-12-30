@@ -5,7 +5,8 @@ const path = require("path");
 let Canvas = null;
 try { Canvas = require("canvas"); } catch (e) {}
 
-const AI_URL = "https://christus-s-apis.vercel.app/api/na/ai/grok";
+const AI_URL = "https://christus-s-apis.vercel.app/api/na/ai/gemini";
+const GROK_URL = "https://christus-s-apis.vercel.app/api/na/ai/grok";
 const pending = new Map();
 const WRITES = ["create", "write", "delete", "issue"];
 
@@ -209,8 +210,9 @@ async function callGemini(prompt) {
   const cfg = global.GoatBot?.config || {};
   const get = (url, params) => async () => (await axios.get(url, { params, timeout: 60000 })).data;
   const providers = [
-    ["Grok", async () => (await axios.post(cfg.grokUrl || AI_URL, { message: prompt }, { timeout: 60000 })).data],
-    ["Gemini Christus", get("https://christus-s-apis.vercel.app/api/na/ai/gemini-v2", { prompt, text: prompt })],
+    ["Gemini", async () => (await axios.post(AI_URL, { prompt }, { timeout: 60000 })).data],
+    ["Grok", async () => (await axios.post(cfg.grokUrl || GROK_URL, { message: prompt }, { timeout: 60000 })).data],
+    ["Gemini v2", get("https://christus-s-apis.vercel.app/api/na/ai/gemini-v2", { prompt, text: prompt })],
     ["Mon Gemini", get(cfg.geminiUrl || "https://gemini-api-yaha-camille-kyo30s-projects.vercel.app/api/gemini", { prompt })]
   ];
   const key = process.env.GEMINI_API_KEY || cfg.geminiKey;
@@ -284,7 +286,7 @@ module.exports = {
   config: {
     name: "agent",
     aliases: ["gh", "gitagent"],
-    version: "2.3.0",
+    version: "2.5.0",
     author: "Camille Uchiha",
     countDown: 5,
     role: 2,
