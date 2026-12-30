@@ -4,7 +4,7 @@ const path = require("path");
 const moment = require("moment-timezone");
 const { createCanvas, loadImage } = require("canvas");
 
-const BG_IMAGE = ""; // lien d'une image de fond (vide = photo du groupe)
+const BG_IMAGE ="https://i.imgur.com/9f7LbvM.jpeg"; // lien d'une image de fond (vide = photo du groupe)
 const TIMEZONE = "Africa/Abidjan";
 
 if (!global.temp.welcomeEvent) global.temp.welcomeEvent = {};
