@@ -138,6 +138,12 @@ function createGetText2(langCode, pathCustomLang, prefix, command) {
         return getText2;
 }
 
+// Un effet qui échoue ne doit jamais bloquer une commande
+async function effect(action) {
+	try { await action(); }
+	catch (e) { }
+}
+
 module.exports = function (api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData) {
         return async function (event, message) {
 
@@ -313,6 +319,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
                                 createMessageSyntaxError(commandName);
                                 const getText2 = createGetText2(langCode, `${process.cwd()}/languages/cmds/${langCode}.js`, prefix, command);
+                                // Effets : ⏳ et "écrit..." pendant la commande, puis ✅ ou ❌
+                                await effect(() => api.setMessageReaction("⏳", event.messageID));
+                                effect(() => api.sendTypingIndicator(true, threadID));
                                 await command.onStart({
                                         ...parameters,
                                         args,
@@ -321,11 +330,16 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
                                         removeCommandNameFromBody
                                 });
                                 timestamps[senderID] = dateNow;
+                                effect(() => api.setMessageReaction("✅", event.messageID));
                                 log.info("CALL COMMAND", `${commandName} | ${userData.name} | ${senderID} | ${threadID} | ${args.join(" ")}`);
                         }
                         catch (err) {
+                                effect(() => api.setMessageReaction("❌", event.messageID));
                                 log.err("CALL COMMAND", `An error occurred when calling the command ${commandName}`, err);
                                 return await message.reply(utils.getText({ lang: langCode, head: "handlerEvents" }, "errorOccurred", time, commandName, removeHomeDir(err.stack ? err.stack.split("\n").slice(0, 5).join("\n") : JSON.stringify(err, null, 2))));
+                        }
+                        finally {
+                        	effect(() => api.sendTypingIndicator(false, threadID));
                         }
                 }
 
