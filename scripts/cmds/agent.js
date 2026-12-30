@@ -167,7 +167,10 @@ async function execute(ctx, action) {
 const errorText = e => {
   const s = e.response?.status;
   if (s === 401) return "Token GitHub invalide ou expiré.";
-  if (s === 403) return "Accès refusé (permissions du token ou limite atteinte).";
+  if (s === 403) {
+    const need = e.response.headers?.["x-accepted-github-permissions"];
+    return `Accès refusé par GitHub : ${e.response.data?.message || "sans détail"}${need ? `\nPermission requise : ${need}` : ""}`;
+  }
   if (s === 404) return "Introuvable sur GitHub.";
   return e.response?.data?.message || e.message;
 };
@@ -258,7 +261,7 @@ module.exports = {
   config: {
     name: "agent",
     aliases: ["gh", "gitagent"],
-    version: "2.6.0",
+    version: "2.6.1",
     author: "Camille Uchiha",
     countDown: 5,
     role: 2,
