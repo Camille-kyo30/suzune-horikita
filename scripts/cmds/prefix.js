@@ -12,7 +12,7 @@ const fiche = threadID => {
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "4.0",
+		version: "4.1",
 		author: "Aminul Sardar, style : Camille Uchiha",
 		countDown: 5,
 		role: 0,
@@ -47,7 +47,8 @@ module.exports = {
 
 	onReaction: async function ({ message, threadsData, event, Reaction }) {
 		const { author, newPrefix, setGlobal, messageID } = Reaction;
-		if (event.userID !== author) return;
+		if (event.userID !== author)
+			return message.reply("╭─────────────•┈┈\n│ 🚫 𝐎𝐧𝐥𝐲 𝐭𝐡𝐞 𝐩𝐞𝐫𝐬𝐨𝐧 𝐰𝐡𝐨 𝐫𝐞𝐪𝐮𝐞𝐬𝐭𝐞𝐝 𝐭𝐡𝐢𝐬 𝐜𝐡𝐚𝐧𝐠𝐞 𝐜𝐚𝐧 𝐜𝐨𝐧𝐟𝐢𝐫𝐦 𝐢𝐭.\n╰─────────────•┈┈");
 		global.GoatBot.onReaction.delete(messageID);
 		if (setGlobal) {
 			global.GoatBot.config.prefix = newPrefix;

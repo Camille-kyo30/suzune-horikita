@@ -33,7 +33,7 @@ function commandTitle() {
 }
 
 function decorate(text) {
-  if (typeof text !== "string" || !text.trim() || text.startsWith(TOP)) return text;
+  if (typeof text !== "string" || !text.trim() || text.startsWith(TOP) || text.startsWith("╭─────────────•┈┈")) return text;
   if (/^https?:\/\/\S+$/.test(text.trim())) return text;
 
   let title = "";
