@@ -1,7 +1,7 @@
 const axios = require("axios");
 
 const API = "https://christus-s-apis.vercel.app/api/na/search/lyrics";
-const MAX = 1800; // taille maximale d'un message
+const MAX = 9000; // au-delà seulement, le texte est coupé
 const LYRICS = ["plainlyrics", "lyrics", "lyric", "paroles"];
 
 // Cherche dans la réponse l'objet qui contient les paroles, quelle que soit sa profondeur
@@ -18,6 +18,23 @@ function find(data, depth = 0) {
 
 const first = (song, keys) => keys.map(k => song[k]).find(v => typeof v === "string" && v.trim());
 
+// L'API des paroles ne fournit pas d'image : on prend la pochette sur iTunes
+async function cover(title, artist) {
+	try {
+		const song = artist && title.toLowerCase().startsWith(artist.toLowerCase())
+			? title.slice(artist.length).replace(/^\s*[-–:]\s*/, "") : title;
+		const { data } = await axios.get("https://itunes.apple.com/search", {
+			params: { term: `${artist || ""} ${song}`.trim(), entity: "song", limit: 1, country: "FR" },
+			timeout: 15000
+		});
+		const json = typeof data === "string" ? JSON.parse(data) : data;
+		return json.results?.[0]?.artworkUrl100?.replace("100x100bb", "600x600bb") || null;
+	} catch (e) {
+		console.error("[lyrics] pochette :", e.message);
+		return null;
+	}
+}
+
 function split(text) {
 	const parts = [""];
 	for (const line of text.split("\n")) {
@@ -31,7 +48,7 @@ module.exports = {
 	config: {
 		name: "lyrics",
 		aliases: ["paroles"],
-		version: "1.1.0",
+		version: "1.2.0",
 		author: "Camille Uchiha",
 		countDown: 10,
 		role: 0,
@@ -61,7 +78,7 @@ module.exports = {
 
 		const title = first(found.song, ["track", "title", "titre", "name", "song"]) || query;
 		const artist = first(found.song, ["artist", "artiste", "author", "singer"]);
-		const image = first(found.song, ["image", "thumbnail", "cover", "artwork"]);
+		const image = first(found.song, ["image", "thumbnail", "cover", "artwork"]) || await cover(title, artist);
 		const parts = split(found.text);
 
 		for (let i = 0; i < parts.length; i++) {
