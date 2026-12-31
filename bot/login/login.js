@@ -1076,6 +1076,7 @@ async function startBot(loginWithEmail) {
                         await stopListening();
                         global.GoatBot.Listening = api.listenMqtt(createCallBackListen());
                         global.GoatBot.callBackListen = callBackListen;
+                        require("../../func/e2eeDM.js")(api);
                         // ——————————————————— UPTIME ——————————————————— //
                         if (global.GoatBot.config.serverUptime.enable == true && !global.GoatBot.config.dashBoard?.enable && !global.serverUptimeRunning) {
                                 const http = require('http');

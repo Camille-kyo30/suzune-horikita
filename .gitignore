@@ -11,3 +11,4 @@ fbstate*.json
 *.session
 *.token
 secrets.json
+e2ee-device.json

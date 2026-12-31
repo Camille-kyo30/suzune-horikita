@@ -19,6 +19,7 @@
     "cookie-parser": "^1.4.6",
     "eta": "^1.12.3",
     "express": "^4.18.1",
+    "fb-messenger-e2ee": "0.1.12",
     "express-fileupload": "^1.4.0",
     "express-rate-limit": "^6.5.2",
     "express-session": "^1.17.3",
@@ -73,6 +74,9 @@
     "url": "https://github.com/Team-Ban/Goat-Bot-V2/issues"
   },
   "homepage": "https://github.com/Team-Ban/Goat-Bot-V2/blob/main/README.md",
+  "trustedDependencies": [
+    "@signalapp/libsignal-client"
+  ],
   "devDependencies": {
     "eslint": "^8.2.0",
     "eslint-config-airbnb": "^19.0.4",

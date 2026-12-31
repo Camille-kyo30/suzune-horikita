@@ -20,6 +20,12 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
     )
       return;
 
+    // En privé, le bot ne répond qu'aux admins
+    const isPrivate = event.isGroup === false || (event.senderID && event.senderID == event.threadID);
+    const author = String(event.senderID || event.userID || event.author || "");
+    if (isPrivate && !(global.GoatBot.config.adminBot || []).map(String).includes(author))
+      return;
+
     const message = createFuncMessage(api, event);
 
     if (antispam(event, text => message.reply(text)))
