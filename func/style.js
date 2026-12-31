@@ -62,17 +62,41 @@ function decorate(text) {
   return [TOP, `    ${emoji || "🌙"} ${bold(title)}`, body, BOTTOM].filter(Boolean).join("\n");
 }
 
+// Police "gras italique sans empattement". Les accents sont conservés ; les chiffres,
+// liens, commandes, mentions et blocs de code restent normaux pour pouvoir être copiés.
+const letter = c => {
+  const n = c.charCodeAt(0);
+  if (n >= 65 && n <= 90) return String.fromCodePoint(0x1D63C + n - 65);
+  if (n >= 97 && n <= 122) return String.fromCodePoint(0x1D656 + n - 97);
+  return c;
+};
+const escape = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function font(text, mentions = []) {
+  if (typeof text !== "string") return text;
+  const prefixes = [global.GoatBot?.config?.prefix, global.utils?.getPrefix?.(context.getStore()?.threadID)]
+    .filter(Boolean).map(p => escape(p) + "\\S+");
+  const tags = mentions.map(m => m?.tag).filter(Boolean).map(escape);
+  const keep = new RegExp("(" + ["```[\\s\\S]*?```", "https?://\\S+", "\\S+@\\S+\\.\\S+", ...tags, ...prefixes].join("|") + ")");
+  return text.split(keep).map((part, i) =>
+    i % 2 ? part : part.normalize("NFD").replace(/[A-Za-z]/g, letter).normalize("NFC")).join("");
+}
+
 function install(api) {
   if (api.__styled) return;
   const send = api.sendMessage;
   api.sendMessage = function (form, ...rest) {
     try {
-      if (typeof form === "string") form = decorate(form);
-      else if (form && typeof form.body === "string") form = { ...form, body: decorate(form.body) };
+      if (typeof form === "string") form = font(decorate(form));
+      else if (form && typeof form.body === "string") form = { ...form, body: font(decorate(form.body), form.mentions) };
     } catch (e) { console.error("[style]", e.message); }
     return send.call(this, form, ...rest);
+  };
+  const edit = api.editMessage;
+  if (edit) api.editMessage = function (text, ...rest) {
+    return edit.call(this, font(text), ...rest);
   };
   api.__styled = true;
 }
 
-module.exports = { install, decorate, run: (event, fn) => context.run(event, fn) };
+module.exports = { install, decorate, font, run: (event, fn) => context.run(event, fn) };
