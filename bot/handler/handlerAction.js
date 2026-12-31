@@ -9,6 +9,7 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
   const handlerEvents = require(handlerEventsPath)(api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData);
 
   const style = require("../../func/style.js");
+  const antispam = require("../../func/antispam.js");
   style.install(api);
 
   const handle = async function (event) {
@@ -20,6 +21,9 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
       return;
 
     const message = createFuncMessage(api, event);
+
+    if (antispam(event, text => message.reply(text)))
+      return;
 
     await handlerCheckDB(usersData, threadsData, event);
     const handlerChat = await handlerEvents(event, message);
