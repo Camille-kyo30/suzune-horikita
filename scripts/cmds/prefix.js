@@ -12,14 +12,14 @@ const fiche = threadID => {
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "4.1",
+		version: "4.2",
 		author: "Aminul Sardar, style : Camille Uchiha",
 		countDown: 5,
 		role: 0,
 		description: { fr: "Voir ou changer le préfixe du bot", en: "View or change the bot prefix" },
 		category: "config",
 		guide: {
-			fr: "{pn} : voir le préfixe\n{pn} <symbole> : changer dans ce groupe\n{pn} <symbole> -g : changer partout (admin du bot)\n{pn} reset : réinitialiser",
+			fr: "{pn} : voir le préfixe\n{pn} <symbole> : changer dans ce groupe\n{pn} <symbole> -g : changer partout (admin du bot)\n{pn} reset : réinitialiser\n{pn} lock | unlock : bloquer ou débloquer (admin du bot)",
 			en: "{pn}: view the prefix\n{pn} <symbol>: change it in this chat\n{pn} <symbol> -g: change it everywhere (bot admin)\n{pn} reset: reset"
 		}
 	},
@@ -27,6 +27,20 @@ module.exports = {
 	onStart: async function ({ message, role, args, commandName, event, threadsData }) {
 		if (!args[0])
 			return message.reply(fiche(event.threadID));
+
+		// Verrou du préfixe dans ce groupe (admins du bot seulement)
+		const action = args[0].toLowerCase();
+		if (action === "lock" || action === "unlock") {
+			if (role < 2)
+				return message.reply(carte("⛔ REFUSÉ", "Seul un admin du bot peut bloquer ou débloquer le préfixe."));
+			await threadsData.set(event.threadID, action === "lock", "data.prefixLock");
+			return message.reply(action === "lock"
+				? carte("🔒 PRÉFIXE BLOQUÉ", "Personne ne peut le changer ici.")
+				: carte("🔓 PRÉFIXE DÉBLOQUÉ", "Il peut de nouveau être changé."));
+		}
+
+		if (await threadsData.get(event.threadID, "data.prefixLock"))
+			return message.reply(carte("🔒 PRÉFIXE BLOQUÉ", "Un admin du bot doit d'abord le débloquer."));
 
 		if (args[0] === "reset") {
 			await threadsData.set(event.threadID, null, "data.prefix");
@@ -50,6 +64,9 @@ module.exports = {
 		if (event.userID !== author)
 			return message.reply("╭─────────────•┈┈\n│ 🚫 𝐎𝐧𝐥𝐲 𝐭𝐡𝐞 𝐩𝐞𝐫𝐬𝐨𝐧 𝐰𝐡𝐨 𝐫𝐞𝐪𝐮𝐞𝐬𝐭𝐞𝐝 𝐭𝐡𝐢𝐬 𝐜𝐡𝐚𝐧𝐠𝐞 𝐜𝐚𝐧 𝐜𝐨𝐧𝐟𝐢𝐫𝐦 𝐢𝐭.\n╰─────────────•┈┈");
 		global.GoatBot.onReaction.delete(messageID);
+		// le préfixe a pu être bloqué après la demande
+		if (await threadsData.get(event.threadID, "data.prefixLock"))
+			return message.reply(carte("🔒 PRÉFIXE BLOQUÉ", "Changement annulé."));
 		if (setGlobal) {
 			global.GoatBot.config.prefix = newPrefix;
 			fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
