@@ -5,13 +5,47 @@ const style = require("./style.js");
 
 const DEVICE_STORE = path.join(process.cwd(), "e2ee-device.json"); // clés privées : ne jamais publier
 
+// api.httpPost de mini-fca transforme les réponses JSON en "[object Object]" : on lit le texte brut
+async function facebookPost(api, url, form) {
+	if (new URL(url).hostname.split(".").slice(-2).join(".") !== "facebook.com")
+		throw new Error("adresse refusée");
+	const html = String(await api.httpGet("https://www.facebook.com/"));
+	const dtsg = html.match(/"DTSGInitialData",\[\],\{"token":"([^"]+)"/)?.[1]
+		|| html.match(/name="fb_dtsg" value="([^"]+)"/)?.[1];
+	if (!dtsg) throw new Error("jeton fb_dtsg introuvable (session refusée ?)");
+	const body = new URLSearchParams();
+	for (const [k, v] of Object.entries(form || {}))
+		if (v !== undefined) body.set(k, v);
+	body.set("fb_dtsg", dtsg);
+	body.set("jazoest", "2" + [...dtsg].reduce((n, c) => n + c.charCodeAt(0), 0));
+	body.set("av", api.getCurrentUserID());
+	const res = await fetch(url, {
+		method: "POST",
+		headers: {
+			"content-type": "application/x-www-form-urlencoded",
+			cookie: api.getAppState().map(c => `${c.key}=${c.value}`).join("; "),
+			origin: "https://www.facebook.com",
+			"sec-fetch-site": "same-origin",
+			"user-agent": global.GoatBot.config.facebookAccount?.userAgent
+				|| "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+		},
+		body
+	});
+	const text = await res.text();
+	if (!text.includes("encrypted_serialized_cat")) {
+		// le message d'erreur de Facebook seulement, jamais les cookies ni le jeton
+		const why = text.match(/"(?:errorSummary|message)":"([^"]{1,200})"/)?.[1];
+		console.error("[E2EE] réponse Facebook sans jeton :", res.status, why || "raison inconnue");
+	}
+	return text;
+}
+
 // La bibliothèque ne doit pas toucher aux réglages ni à l'écoute du bot
 function safeApi(api, send) {
 	return {
 		getCurrentUserID: () => api.getCurrentUserID(),
 		getAppState: () => api.getAppState(),
-		httpPost: (url, form, ...rest) => api.httpPost(url,
-			Object.fromEntries(Object.entries(form || {}).filter(([, v]) => v !== undefined)), ...rest),
+		httpPost: (url, form) => facebookPost(api, url, form),
 		sendMessage: send,
 		setOptions: () => { },
 		listenMqtt: () => { },
