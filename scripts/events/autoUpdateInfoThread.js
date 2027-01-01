@@ -7,7 +7,8 @@ module.exports = {
 	},
 
 	onStart: async ({ threadsData, event, api }) => {
-		// Types d’événements dont les informations doivent être synchronisées.\n\t\tconst types = ["log:subscribe", "log:unsubscribe", "log:thread-admins", "log:thread-name", "log:thread-image", "log:thread-icon", "log:thread-color", "log:user-nickname"];
+		// Types d’événements dont les informations doivent être synchronisées.
+		const types = ["log:subscribe", "log:unsubscribe", "log:thread-admins", "log:thread-name", "log:thread-image", "log:thread-icon", "log:thread-color", "log:user-nickname"];
 		if (!types.includes(event.logMessageType))
 			return;
 		const { threadID, logMessageData, logMessageType } = event;
