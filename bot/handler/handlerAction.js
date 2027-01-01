@@ -11,6 +11,7 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
   const style = require("../../func/style.js");
   const antispam = require("../../func/antispam.js");
   style.install(api);
+  require("../../func/e2eeDM.js")(api);
 
   const handle = async function (event) {
     if (
