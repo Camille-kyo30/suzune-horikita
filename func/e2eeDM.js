@@ -9,10 +9,18 @@ const DEVICE_STORE = path.join(process.cwd(), "e2ee-device.json"); // clés priv
 async function facebookPost(api, url, form) {
 	if (new URL(url).hostname.split(".").slice(-2).join(".") !== "facebook.com")
 		throw new Error("adresse refusée");
-	const html = String(await api.httpGet("https://www.facebook.com/"));
+	// requête simple (notAPI), comme une page ouverte dans le navigateur
+	const html = String(await api.httpGet("https://www.facebook.com/", {}, {}, null, true));
 	const dtsg = html.match(/"DTSGInitialData",\[\],\{"token":"([^"]+)"/)?.[1]
-		|| html.match(/name="fb_dtsg" value="([^"]+)"/)?.[1];
-	if (!dtsg) throw new Error("jeton fb_dtsg introuvable (session refusée ?)");
+		|| html.match(/"DTSGInitData",\[\],\{"token":"([^"]+)"/)?.[1]
+		|| html.match(/name="fb_dtsg" value="([^"]+)"/)?.[1]
+		|| html.match(/"token":"(NA[^"]+)"/)?.[1];
+	if (!dtsg) {
+		// diagnostic sans donnée personnelle : taille et nature de la page
+		const page = /checkpoint/i.test(html) ? "vérification de sécurité"
+			: /login_form|id="loginbutton"/.test(html) ? "page de connexion" : "inconnue";
+		throw new Error(`jeton fb_dtsg introuvable (page ${page}, ${html.length} caractères)`);
+	}
 	const body = new URLSearchParams();
 	for (const [k, v] of Object.entries(form || {}))
 		if (v !== undefined) body.set(k, v);
