@@ -1,5 +1,13 @@
 const axios = require("axios");
-const { card } = require("./assets/msgCard");
+// Carte locale : évite une dépendance vers un module assets/msgCard absent du dépôt.
+function card(icon, lines) {
+  const title = String(icon || "INFO");
+  const body = (Array.isArray(lines) ? lines : [String(lines || "")])
+    .map(line => String(line))
+    .map(line => line ? `│ ${line}` : "│")
+    .join("\\n");
+  return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // ${title} ]───┐\\n${body}\\n└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
+}
 
 // Message effects ride on the MQTT `power_up_style` field. Names are resolved
 // to the Messenger enum ids in fca/src/api/socket/sendMessage.js, so the same
