@@ -42,11 +42,11 @@ module.exports = {
 
 		if (!sous || sous === "list" || sous === "help") {
 			return message.reply("🎭 Effets\n" +
-				Object.keys(EFFETS).map(k => `${EMOJIS[k]} ${k}`).join("\n") +
+				Object.keys(EMOJIS).map(k => `${EMOJIS[k]} ${k}`).join("\n") +
 				`\n\n⚡ ${pn} <effet> <message>\n💬 ${pn} <effet> (en réponse)\n🎲 ${pn} random <message>`);
 		}
 
-		const noms = Object.keys(EFFETS);
+		const noms = Object.keys(EMOJIS);
 		const effet = sous === "random" ? noms[Math.floor(Math.random() * noms.length)] : trouver(sous);
 		if (!effet) return message.reply(`❌ Effet introuvable : ${args[0]}\n📋 ${pn} list`);
 
