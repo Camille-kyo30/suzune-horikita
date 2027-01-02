@@ -5,8 +5,8 @@ function card(icon, lines) {
   const body = (Array.isArray(lines) ? lines : [String(lines || "")])
     .map(line => String(line))
     .map(line => line ? `│ ${line}` : "│")
-    .join("\\n");
-  return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // ${title} ]───┐\\n${body}\\n└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
+    .join("\n");
+  return `┌───[ 🪻 𝐇𝐎𝐑𝐈𝐊𝐈𝐓𝐀 // ${title} ]───┐\n${body}\n└───[ ⚖️ 𝐒𝐓𝐀𝐓𝐔𝐓 : 𝐍𝐎𝐌𝐈𝐍𝐀𝐋 ]─────┘`;
 }
 
 // Message effects ride on the MQTT `power_up_style` field. Names are resolved
