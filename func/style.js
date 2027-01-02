@@ -2,6 +2,7 @@
 // Pour le désactiver : retirer les deux lignes "style" dans bot/handler/handlerAction.js
 const { AsyncLocalStorage } = require("async_hooks");
 const context = new AsyncLocalStorage();
+const { effetDe } = require("./effetsCmd");
 
 const TOP = "✧･ﾟ: *✧･ﾟ:* ━━━━━";
 const BOTTOM = "━━━━━ *:･ﾟ✧*:･ﾟ✧";
@@ -30,6 +31,16 @@ function commandTitle() {
   const name = body.slice(prefix.length).trim().split(/\s+/)[0].toLowerCase();
   const known = global.GoatBot?.commands?.has(name) ? name : global.GoatBot?.aliases?.get(name);
   return known || "";
+}
+
+// Effet réglé pour la commande en cours. Seulement pour un texte seul, envoyé dans la même
+// discussion et sans callback : les commandes qui attendent l'identifiant du message n'en ont pas.
+function effetPour(form, [threadID, callback]) {
+  const event = context.getStore();
+  if (!event || typeof callback === "function" || String(threadID) !== String(event.threadID)) return;
+  if (typeof form !== "string" && Object.keys(form || {}).join() !== "body") return;
+  const body = String(event.body || "").trim().toLowerCase();
+  return effetDe(commandTitle() || (body === "prefix" ? "prefix" : ""));
 }
 
 function decorate(text) {
@@ -86,12 +97,23 @@ function install(api) {
   if (api.__styled) return;
   const send = api.sendMessage;
   api.sendMessage = function (form, ...rest) {
+    let effet;
     try {
+      effet = effetPour(form, rest);
       if (typeof form === "string") form = font(decorate(form));
-      // un message à effet garde la police mais pas le cadre
-      else if (form && typeof form.body === "string") form = { ...form, body: font(form.textEffect ? form.body : decorate(form.body), form.mentions) };
+      // "brut" : police sans cadre (texte tapé avec la commande effect)
+      else if (form && typeof form.body === "string") {
+        const { brut, ...reste } = form;
+        form = { ...reste, body: font(brut ? form.body : decorate(form.body), form.mentions) };
+      }
     } catch (e) { console.error("[style]", e.message); }
-    return send.call(this, form, ...rest);
+    if (!effet) return send.call(this, form, ...rest);
+    const body = typeof form === "string" ? form : form.body;
+    // si l'effet échoue, le message part normalement
+    return Promise.resolve(send.call(this, { body, textEffect: effet }, ...rest)).catch(e => {
+      console.error("[effets]", e?.message || e);
+      return send.call(this, form, ...rest);
+    });
   };
   const edit = api.editMessage;
   if (edit) api.editMessage = function (text, ...rest) {

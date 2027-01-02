@@ -81,4 +81,11 @@ async function envoyerAvecEffet(api, message, threadID, repondreA) {
 	}
 }
 
-module.exports = { EFFETS, envoyerAvecEffet };
+// Réponse d'une commande avec un effet ; si l'effet échoue, le message part normalement.
+const repondre = (message, texte, effet) =>
+	message.reply({ body: texte, textEffect: effet }).catch(err => {
+		console.error("[effet]", err?.message || err);
+		return message.reply(texte);
+	});
+
+module.exports = { EFFETS, envoyerAvecEffet, repondre };
