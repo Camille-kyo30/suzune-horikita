@@ -74,9 +74,6 @@
     "url": "https://github.com/Team-Ban/Goat-Bot-V2/issues"
   },
   "homepage": "https://github.com/Team-Ban/Goat-Bot-V2/blob/main/README.md",
-  "trustedDependencies": [
-    "@signalapp/libsignal-client"
-  ],
   "devDependencies": {
     "eslint": "^8.2.0",
     "eslint-config-airbnb": "^19.0.4",
