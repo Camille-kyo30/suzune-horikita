@@ -1,6 +1,7 @@
 // Bibliothèque Facebook : remplace @eryxenx/fca (introuvable sur npm) par mini-fca
 // mini-fca n'a pas les mêmes signatures que celles attendues par GoatBot : on les adapte ici.
 const { login } = require("mini-fca");
+const { envoyerAvecEffet } = require("./effects");
 
 // Appelle une fonction "promesse" et respecte un éventuel callback (err, data)
 function rendre(promesse, callback) {
@@ -21,6 +22,7 @@ function adapter(api) {
 			const prive = !Array.isArray(threadID) &&
 				(typeof estUnGroupe === "boolean" ? !estUnGroupe : String(threadID).length <= 15);
 			const contenu = typeof message === "object" ? { ...message } : String(message);
+			if (contenu.textEffect) return rendre(envoyerAvecEffet(api, contenu, threadID, repondreA), callback);
 			return rendre(origine.sendMessage(contenu, threadID, repondreA || undefined, prive), callback);
 		};
 	}

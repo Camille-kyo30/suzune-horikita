@@ -88,7 +88,8 @@ function install(api) {
   api.sendMessage = function (form, ...rest) {
     try {
       if (typeof form === "string") form = font(decorate(form));
-      else if (form && typeof form.body === "string") form = { ...form, body: font(decorate(form.body), form.mentions) };
+      // un message à effet garde la police mais pas le cadre
+      else if (form && typeof form.body === "string") form = { ...form, body: font(form.textEffect ? form.body : decorate(form.body), form.mentions) };
     } catch (e) { console.error("[style]", e.message); }
     return send.call(this, form, ...rest);
   };
